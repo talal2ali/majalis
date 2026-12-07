@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta name="robots" content="noindex, nofollow">
+<script>
+  // www.mquran.app → mquran.app: one address, so the sign-in and the data
+  // kept on the device are in one place.
+  if (location.hostname === 'www.mquran.app') {
+    location.replace('https://mquran.app' + location.pathname + location.search + location.hash);
+  }
+</script>
+  <!--
+    If you are serving your web app in a path other than the root, change the
+    href value below to reflect the base path you are serving from.
+
+    The path provided below has to start and end with a slash "/" in order for
+    it to work correctly.
+
+    For more details:
+    * https://developer.mozilla.org/en-US/docs/Web/HTML/Element/base
+
+    This is a placeholder for base href that will be replaced by the value of
+    the `--base-href` argument provided to `flutter build`.
+  -->
+  <base href="/majalis/admin-l2gqlmgp7m/">
+
+  <meta charset="UTF-8">
+  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
+  <meta name="description" content="مجالس القرآن: لإدارة حلقات تحفيظ القرآن الكريم ومتابعة الحفظ والمراجعة">
+
+  <!-- iOS meta tags & icons -->
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="مجالس القرآن">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="favicon.png"/>
+
+  <!-- Edge draws its own show-password eye over the app's password
+       fields (the field is the app's, the eye the browser's). -->
+  <style>input::-ms-reveal, input::-ms-clear { display: none !important; }</style>
+  <title>مشرف مجالس القرآن</title>
+  <link rel="manifest" href="manifest.json">
+</head>
+<body>
+  <!--
+    You can customize the "flutter_bootstrap.js" script.
+    This is useful to provide a custom configuration to the Flutter loader
+    or to give the user feedback during the initialization process.
+
+    For more details:
+    * https://docs.flutter.dev/platform-integration/web/initialization
+  -->
+  <script>
+    // Shown inside another site's frame (a copy that wraps the real app so
+    // its requests look like ours): do not start; open the real one instead
+    // (council 9). Cloudflare also forbids framing (web/_headers).
+    if (window.top !== window.self) {
+      try { window.top.location = window.self.location.href; } catch (e) {}
+      document.write('<p dir="rtl" style="font:18px sans-serif;padding:24px">افتح «مجالس القرآن» من موقعها الرسمي.</p>');
+    } else {
+      // One tab at a time (council 12): two tabs would each save their
+      // own copy of the school and the last would erase the other's
+      // unsent work. A second tab asks the first to step aside, unless a
+      // recitation is being marked there.
+      var started = false;
+      var note = document.createElement('div');
+      note.dir = 'rtl';
+      note.style.cssText = 'font:18px sans-serif;padding:24px;line-height:1.7';
+      function say(html) { note.innerHTML = html; if (!note.parentNode) document.body.appendChild(note); }
+      function startApp() {
+        if (started) return;
+        started = true;
+        if (note.parentNode) note.parentNode.removeChild(note);
+        var s = document.createElement('script');
+        s.src = 'flutter_bootstrap.js';
+        s.async = true;
+        document.body.appendChild(s);
+      }
+      var tabs = ('BroadcastChannel' in window)
+        ? new BroadcastChannel('majalis-tab:' + location.pathname) : null;
+      if (/[?&]tab=closed\b/.test(location.search)) {
+        say('فُتح «مجالس القرآن» في تبويب آخر، فأُغلق هنا حتى لا تختلط البيانات.<br>' +
+            '<a href="./">افتحه هنا</a>');
+      } else if (!tabs) {
+        startApp();
+      } else {
+        var answered = false;
+        tabs.onmessage = function (e) {
+          var m = e.data || {};
+          if (started) {
+            if (m.ask) tabs.postMessage({ here: true });
+            if (m.take) {
+              if (window.majalisBusy) { tabs.postMessage({ busy: true }); return; }
+              tabs.postMessage({ released: true });
+              location.replace('./?tab=closed');
+            }
+            return;
+          }
+          if (m.here) answered = true;
+          if (m.released) startApp();
+          if (m.busy) say('في التبويب الآخر تسميع لم يُحفظ بعد. أكمله هناك، ثم <a href="./">أعد المحاولة</a>.');
+        };
+        tabs.postMessage({ ask: true });
+        setTimeout(function () {
+          if (!answered) { startApp(); return; }
+          say('«مجالس القرآن» مفتوح في تبويب آخر.<br>' +
+              '<button id="take" style="font:18px sans-serif;margin-top:12px;padding:8px 16px">استعماله هنا</button>');
+          document.getElementById('take').onclick = function () {
+            tabs.postMessage({ take: true });
+          };
+        }, 400);
+      }
+    }
+  </script>
+  <script>
+    // The human check before signing in or up (Cloudflare Turnstile; the
+    // site key comes from the app, lib/backend/config.dart). Its script
+    // loads only when needed. The box shows only if Cloudflare is unsure
+    // and asks for a tap; otherwise nothing is seen. Resolves to a one-use
+    // token for Supabase.
+    // The Hijri date of a day (Umm al-Qura), for the school's breaks.
+    window.majalisHijri = function (day, lang) {
+      try {
+        return new Intl.DateTimeFormat(
+          (lang === 'en' ? 'en' : 'ar-SA') + '-u-ca-islamic-umalqura',
+          { day: 'numeric', month: 'long', year: 'numeric' }
+        ).format(new Date(day + 'T12:00:00'));
+      } catch (e) { return null; }
+    };
+    window.majalisCaptcha = function (siteKey, lang) {
+      function load() {
+        if (window.turnstile) return Promise.resolve();
+        return new Promise(function (ok, fail) {
+          var s = document.createElement('script');
+          s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+          s.async = true;
+          s.onload = function () { ok(); };
+          s.onerror = function () { fail(new Error('captcha script')); };
+          document.head.appendChild(s);
+        });
+      }
+      return load().then(function () {
+        return new Promise(function (ok, fail) {
+          var box = document.createElement('div');
+          // In the middle of the screen: at the bottom, some phone
+          // browsers' own bars hid it, and the wait ran out (2026-12-03).
+          box.style.cssText = 'position:fixed;left:50%;top:50%;' +
+            'transform:translate(-50%,-50%);z-index:2147483647';
+          document.body.appendChild(box);
+          var done = false;
+          function end(f, v) {
+            if (done) return;
+            done = true;
+            setTimeout(function () { try { turnstile.remove(id); } catch (e) {} box.remove(); }, 0);
+            f(v);
+          }
+          // Many errors pass (a dropped packet on a weak connection), and
+          // Turnstile tries again by itself (retry: 'auto'): fail only at
+          // the third error, or at the time limit below.
+          var errors = 0;
+          var id = turnstile.render(box, {
+            sitekey: siteKey,
+            language: lang,
+            appearance: 'interaction-only',
+            retry: 'auto',
+            callback: function (t) { end(ok, t); },
+            // The code says why (Cloudflare's list): sent on to the owner.
+            'error-callback': function (code) {
+              if (++errors >= 3) end(fail, new Error('captcha failed ' + code));
+              return true;
+            },
+            'timeout-callback': function () { end(fail, new Error('captcha timeout')); },
+          });
+          setTimeout(function () { end(fail, new Error('captcha timeout')); }, 60000);
+        });
+      });
+    };
+  </script>
+  <script>
+    // Keep the app's files as they are used, so it works in the mosque with
+    // no internet. offline_sw.js is generated by tool/make_offline_sw.py.
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', function () {
+        navigator.serviceWorker.register('offline_sw.js').then(function (reg) {
+          // Look for a new version whenever the app comes back to the
+          // screen and every half hour: a phone keeps the app open for
+          // days, and the update must not wait for a full restart.
+          function check() { reg.update().catch(function () {}); }
+          document.addEventListener('visibilitychange', function () {
+            if (document.visibilityState === 'visible') check();
+          });
+          setInterval(check, 30 * 60 * 1000);
+          // Files loaded before the worker took over (the first visit):
+          // tell it, once the app has started, so it keeps them too.
+          function keep() {
+            if (!navigator.serviceWorker.controller) return;
+            var urls = performance.getEntriesByType('resource')
+              .map(function (e) { return e.name; });
+            navigator.serviceWorker.controller.postMessage({ keep: urls });
+          }
+          navigator.serviceWorker.ready.then(function () {
+            setTimeout(keep, 15000);
+            setTimeout(keep, 60000);
+          });
+        });
+      });
+      // When a new version takes over, reload once so the teacher sees it
+      // straight away instead of after several manual reloads.
+      var hadController = !!navigator.serviceWorker.controller;
+      var reloaded = false;
+      // Not in the middle of unsaved work (a recitation being marked): the
+      // app sets window.majalisBusy meanwhile, and the reload waits.
+      function reloadWhenFree() {
+        if (window.majalisBusy) { setTimeout(reloadWhenFree, 5000); return; }
+        window.location.reload();
+      }
+      navigator.serviceWorker.addEventListener('controllerchange', function () {
+        if (hadController && !reloaded) {
+          reloaded = true;
+          reloadWhenFree();
+        }
+      });
+    }
+  </script>
+  <script>
+    // talal2ali.github.io/majalis is for us only now (Talal, 2026-12-07):
+    // anyone else who opens it is told the app's address.
+    if (location.hostname === 'talal2ali.github.io') {
+      window.addEventListener('load', function () {
+        var bar = document.createElement('div');
+        bar.setAttribute('dir', 'rtl');
+        bar.style.cssText = 'position:fixed;left:0;right:0;bottom:0;z-index:99999;' +
+          'background:#1f6b52;color:#fff;font:15px/1.6 Tahoma,Arial,sans-serif;' +
+          'padding:10px 14px;display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap';
+        bar.innerHTML = 'هذا عنوان تجريبي. عنوان «مجالس القرآن» الرسمي: ' +
+          '<a href="https://mquran.app" style="color:#fff;font-weight:bold">mquran.app</a>' +
+          '<button style="background:transparent;color:#fff;border:1px solid #fff;border-radius:8px;padding:2px 10px;cursor:pointer">✕</button>';
+        bar.querySelector('button').onclick = function () { bar.remove(); };
+        document.body.appendChild(bar);
+      });
+    }
+  </script>
+</body>
+</html>
