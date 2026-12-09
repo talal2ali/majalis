@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>مجالس القرآن</title>
+<!-- talal2ali.github.io/majalis is not an address of the app any more
+     (council 15, 2026-12-09; the server refuses it since 0062): every page
+     here sends the visitor to the same page on mquran.app, keeping what
+     follows ? and #, so invitations and parents' links still open. -->
+<script>
+  (function () {
+    var path = location.pathname.replace(/^\/majalis\/?/, '');
+    if (path === 'index.html' || path === '404.html') path = '';
+    location.replace('https://mquran.app/' + path + location.search + location.hash);
+  })();
+</script>
+<style>body{font:18px/1.7 Tahoma,Arial,sans-serif;text-align:center;padding:40px 16px;background:#f7f4ec;color:#2b2a26}</style>
+</head>
+<body>
+<p>عنوان «مجالس القرآن»: <a href="https://mquran.app/">mquran.app</a></p>
+</body>
+</html>
