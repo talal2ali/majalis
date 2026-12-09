@@ -130311,7 +130311,7 @@ $2(a,b){return B.d.b2(a.b,b.b)},
 $S:311}
 A.beG.prototype={
 $1(a){var s=null,r=$.b===B.b,q=A.d(r?"Text and font source":"\u0645\u0635\u062f\u0631 \u0627\u0644\u0646\u0635 \u0648\u0627\u0644\u062e\u0637",s,s,s,s,s,s,s,s,s),p=r?u.x:u.aN,o=r?"Version":"\u0627\u0644\u0625\u0635\u062f\u0627\u0631"
-o=A.eR(A.d(p+"\n\n"+this.a+"\n\n"+o+": d7bbe6e \xb7 2026-12-09",s,s,s,s,s,B.PM,s,s,s),s,B.t,s,s,B.a3)
+o=A.eR(A.d(p+"\n\n"+this.a+"\n\n"+o+": b162b89 \xb7 2026-12-09",s,s,s,s,s,B.PM,s,s,s),s,B.t,s,s,B.a3)
 return A.br(A.a([A.aM(A.d(r?"Close":"\u0625\u063a\u0644\u0627\u0642",s,s,s,s,s,s,s,s,s),s,s,s,new A.beF(this.b),s,s)],t.p),o,q)},
 $S:5}
 A.beF.prototype={
@@ -135512,7 +135512,7 @@ g=g?"Donate through the licensed official body":"\u0627\u0644\u062a\u0628\u0631\
 d.push(h.$4(B.qZ,f,g,new A.aVg(k)))}d.push(B.bs)
 if(!k.a.c.ghA()){h=$.b===B.b
 g=A.d(h?"Delete the school and all its data":"\u062d\u0630\u0641 \u0627\u0644\u0645\u062f\u0631\u0633\u0629 \u0648\u0643\u0644 \u0628\u064a\u0627\u0646\u0627\u062a\u0647\u0627",j,j,j,j,j,B.ao2,j,j,j)
-d.push(A.c6(A.ba(!1,B.q_,j,j,!0,j,j,j,!0,j,B.TQ,j,j,j,j,new A.aVh(k),!1,j,j,j,j,A.d(h?"For good, with the Manager's and Teachers' accounts":"\u0646\u0647\u0627\u0626\u064a\u064b\u0627\u060c \u0645\u0639 \u062d\u0633\u0627\u0628\u0627\u062a \u0627\u0644\u0645\u062f\u064a\u0631 \u0648\u0627\u0644\u0645\u0639\u0644\u0645\u064a\u0646",j,j,j,j,j,B.fg,j,j,j),j,g,j,j,j),j,j,j,j,j))}d.push(new A.a_(B.aF,A.d(($.b===B.b?"Version":"\u0627\u0644\u0625\u0635\u062f\u0627\u0631")+" d7bbe6e \xb7 2026-12-09",j,j,j,j,j,B.tY,B.ai,j,j),j))
+d.push(A.c6(A.ba(!1,B.q_,j,j,!0,j,j,j,!0,j,B.TQ,j,j,j,j,new A.aVh(k),!1,j,j,j,j,A.d(h?"For good, with the Manager's and Teachers' accounts":"\u0646\u0647\u0627\u0626\u064a\u064b\u0627\u060c \u0645\u0639 \u062d\u0633\u0627\u0628\u0627\u062a \u0627\u0644\u0645\u062f\u064a\u0631 \u0648\u0627\u0644\u0645\u0639\u0644\u0645\u064a\u0646",j,j,j,j,j,B.fg,j,j,j),j,g,j,j,j),j,j,j,j,j))}d.push(new A.a_(B.aF,A.d(($.b===B.b?"Version":"\u0627\u0644\u0625\u0635\u062f\u0627\u0631")+" b162b89 \xb7 2026-12-09",j,j,j,j,j,B.tY,B.ai,j,j),j))
 return A.cv(d,j,B.aF,j,!1)},
 avF(a){var s,r,q,p,o,n=this,m=null,l=t.p,k=A.a([],l)
 if(a.gmf().length!==0){s=$.b===B.b?"Dashboard":"\u0644\u0648\u062d\u0629 \u0627\u0644\u0645\u062f\u0631\u0633\u0629"
@@ -140943,7 +140943,7 @@ p.push(A.aM(A.d($.b===B.b?"Forgot your password?":"\u0646\u0633\u064a\u062a \u06
 p.push(B.al_)
 p.push(new A.H9(r.a.c,q))
 p.push(B.bs)
-p.push(A.d(($.b===B.b?"Version":"\u0627\u0644\u0625\u0635\u062f\u0627\u0631")+" d7bbe6e \xb7 2026-12-09",q,q,q,q,q,B.tY,B.ai,q,q))
+p.push(A.d(($.b===B.b?"Version":"\u0627\u0644\u0625\u0635\u062f\u0627\u0631")+" b162b89 \xb7 2026-12-09",q,q,q,q,q,B.tY,B.ai,q,q))
 return A.cO(n,q,A.cv(p,q,B.ca,q,!1),q)}}
 A.aTT.prototype={
 $0(){return this.a.r=!0},
