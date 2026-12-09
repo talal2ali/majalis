@@ -153,6 +153,11 @@
   var STATUS = { present: 'حاضر', absent: 'غائب', late: 'متأخر', excused: 'بعذر' };
   var EXAM = { requested: 'مرشّح', scheduled: 'موعده محدد', passed: 'ناجح', failed: 'لم ينجح', cancelled: 'أُلغي' };
   var GRADE = { excellent: 'ممتاز', very_good: 'جيد جدًا', good: 'جيد', acceptable: 'مقبول', failed: 'لم يجتز' };
+  // An older exam's score as its word: grades are words (Talal, 2026-12-09).
+  function scoreWord(n) {
+    n = Number(n);
+    return n >= 90 ? 'ممتاز' : n >= 80 ? 'جيد جدًا' : n >= 70 ? 'جيد' : n >= 60 ? 'مقبول' : 'ضعيف';
+  }
 
   function askPin(msg) {
     show('<div class="card center"><h1>متابعة ولي الأمر</h1>' +
@@ -247,7 +252,7 @@
         // A grade and the examiner's notes since 0066; a score before.
         return '<li>' + esc(e.scope) + ': ' + (EXAM[e.status] || esc(e.status)) +
           (e.grade && e.grade !== 'failed' && GRADE[e.grade] ? ' · بتقدير ' + GRADE[e.grade]
-             : e.score != null ? ' (' + esc(e.score) + ' من ١٠٠)' : '') +
+             : e.score != null && e.status === 'passed' ? ' · بتقدير ' + scoreWord(e.score) : '') +
           (e.date ? ' · ' + esc(dayText(e.date)) : '') +
           (e.notes ? '<br><span class="muted">ملاحظات المختبِر: ' + esc(e.notes) + '</span>' : '') + '</li>';
       }).join('') + '</ul></div>');
