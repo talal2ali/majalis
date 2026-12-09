@@ -70586,7 +70586,7 @@ r.toString
 a.$1(r)}},
 arK(a,b,c){var s,r,q,p,o,n,m,l,k,j,i,h=null,g=this.dh$,f=g.h(0,B.dP)
 A:{if(f instanceof A.F){f=new A.J(c.$2(f,a),b.$2(f,a))
-break A}if(f==null){f=B.ahf
+break A}if(f==null){f=B.ahg
 break A}f=h}s=f.a
 r=h
 q=f.b
@@ -81890,7 +81890,7 @@ return q.d-q.b},
 Hi(a1){var s,r,q,p,o,n,m,l,k,j,i,h,g,f,e,d,c=this,b=null,a=c.b,a0=a.a
 if(a0.c.gXp()<1)return b
 A:{s=a1.a
-if(0===s){r=B.agE
+if(0===s){r=B.agF
 break A}q=b
 r=!1
 q=a1.b
@@ -86639,7 +86639,7 @@ l=s>r!==(B.am===m)
 k=A.d5(B.p,s,r,!1)
 j=A.a([],t.AO)
 for(a0=a0.tF(k),m=a0.length,i=0;i<a0.length;a0.length===m||(0,A.v)(a0),++i){h=a0[i]
-j.push(new A.K(h.a,h.b,h.c,h.d))}A:{if(p){a0=B.agH
+j.push(new A.K(h.a,h.b,h.c,h.d))}A:{if(p){a0=B.agI
 break A}a0=l
 g=a0
 if(a0){a0=B.ai2
@@ -125116,7 +125116,7 @@ s=1
 break}if(J.eI(l,"bad visit date")){j=$.b===B.b?"The visit date: within the last 30 days":"\u062a\u0627\u0631\u064a\u062e \u0627\u0644\u0632\u064a\u0627\u0631\u0629: \u062e\u0644\u0627\u0644 \u0622\u062e\u0631 \u0663\u0660 \u064a\u0648\u0645\u064b\u0627"
 q=j
 s=1
-break}if(J.eI(l,"bad visit")){j=$.b===B.b?"A tested student is not in this halaqa, or a score is outside 0\u201310":"\u0641\u064a \u0627\u0644\u0633\u0628\u0631 \u0637\u0627\u0644\u0628 \u0644\u064a\u0633 \u0645\u0646 \u0647\u0630\u0647 \u0627\u0644\u062d\u0644\u0642\u0629\u060c \u0623\u0648 \u062f\u0631\u062c\u0629 \u062e\u0627\u0631\u062c \u0660\u2013\u0661\u0660"
+break}if(J.eI(l,"bad visit")){j=$.b===B.b?"A tested student is not in this halaqa, or a score is outside 0\u201310":"\u0641\u064a \u0627\u0644\u062a\u0642\u064a\u064a\u0645 \u0637\u0627\u0644\u0628 \u0644\u064a\u0633 \u0645\u0646 \u0647\u0630\u0647 \u0627\u0644\u062d\u0644\u0642\u0629\u060c \u0623\u0648 \u062f\u0631\u062c\u0629 \u062e\u0627\u0631\u062c \u0660\u2013\u0661\u0660"
 q=j
 s=1
 break}if(J.eI(l,"invalid or used code")){j=$.b===B.b?u.N:u.cC
@@ -130457,7 +130457,7 @@ $2(a,b){return B.d.b2(a.b,b.b)},
 $S:207}
 A.bfm.prototype={
 $1(a){var s=null,r=$.b===B.b,q=A.d(r?"Text and font source":"\u0645\u0635\u062f\u0631 \u0627\u0644\u0646\u0635 \u0648\u0627\u0644\u062e\u0637",s,s,s,s,s,s,s,s,s),p=r?u.x:u.aN,o=r?"Version":"\u0627\u0644\u0625\u0635\u062f\u0627\u0631"
-o=A.eR(A.d(p+"\n\n"+this.a+"\n\n"+o+": cde16c7 \xb7 2026-12-09",s,s,s,s,s,B.PP,s,s,s),s,B.t,s,s,B.a3)
+o=A.eR(A.d(p+"\n\n"+this.a+"\n\n"+o+": 89bfd45 \xb7 2026-12-09",s,s,s,s,s,B.PP,s,s,s),s,B.t,s,s,B.a3)
 return A.bq(A.a([A.aL(A.d(r?"Close":"\u0625\u063a\u0644\u0627\u0642",s,s,s,s,s,s,s,s,s),s,s,s,new A.bfl(this.b),s,s)],t.p),o,q)},
 $S:5}
 A.bfl.prototype={
@@ -135675,7 +135675,7 @@ g=g?"Donate through the licensed official body":"\u0627\u0644\u062a\u0628\u0631\
 d.push(h.$4(B.r3,f,g,new A.aVl(k)))}d.push(B.bu)
 if(!k.a.c.ghA()){h=$.b===B.b
 g=A.d(h?"Delete the school and all its data":"\u062d\u0630\u0641 \u0627\u0644\u0645\u062f\u0631\u0633\u0629 \u0648\u0643\u0644 \u0628\u064a\u0627\u0646\u0627\u062a\u0647\u0627",j,j,j,j,j,B.ao8,j,j,j)
-d.push(A.c6(A.bb(!1,B.q3,j,j,!0,j,j,j,!0,j,B.TT,j,j,j,j,new A.aVm(k),!1,j,j,j,j,A.d(h?"For good, with the Manager's and Teachers' accounts":"\u0646\u0647\u0627\u0626\u064a\u064b\u0627\u060c \u0645\u0639 \u062d\u0633\u0627\u0628\u0627\u062a \u0627\u0644\u0645\u062f\u064a\u0631 \u0648\u0627\u0644\u0645\u0639\u0644\u0645\u064a\u0646",j,j,j,j,j,B.fi,j,j,j),j,g,j,j,j),j,j,j,j,j))}d.push(new A.Z(B.aF,A.d(($.b===B.b?"Version":"\u0627\u0644\u0625\u0635\u062f\u0627\u0631")+" cde16c7 \xb7 2026-12-09",j,j,j,j,j,B.u3,B.ac,j,j),j))
+d.push(A.c6(A.bb(!1,B.q3,j,j,!0,j,j,j,!0,j,B.TT,j,j,j,j,new A.aVm(k),!1,j,j,j,j,A.d(h?"For good, with the Manager's and Teachers' accounts":"\u0646\u0647\u0627\u0626\u064a\u064b\u0627\u060c \u0645\u0639 \u062d\u0633\u0627\u0628\u0627\u062a \u0627\u0644\u0645\u062f\u064a\u0631 \u0648\u0627\u0644\u0645\u0639\u0644\u0645\u064a\u0646",j,j,j,j,j,B.fi,j,j,j),j,g,j,j,j),j,j,j,j,j))}d.push(new A.Z(B.aF,A.d(($.b===B.b?"Version":"\u0627\u0644\u0625\u0635\u062f\u0627\u0631")+" 89bfd45 \xb7 2026-12-09",j,j,j,j,j,B.u3,B.ac,j,j),j))
 return A.ct(d,j,B.aF,j,!1)},
 avV(a){var s,r,q,p,o,n=this,m=null,l=t.p,k=A.a([],l)
 if(a.gmf().length!==0){s=$.b===B.b?"Dashboard":"\u0644\u0648\u062d\u0629 \u0627\u0644\u0645\u062f\u0631\u0633\u0629"
@@ -137241,7 +137241,7 @@ else{d=A.a([],q)
 if(J.bA(l.$1(h))!==0)d.push(new A.Z(B.db,A.d(l.$1(h),a1,a1,a1,a1,a1,a1,a1,a1,a1),a1))
 c=h.f
 if(c.length!==0){b=A.a_(c).i("a6<1,o>")
-a="\u0627\u0644\u0633\u0628\u0631: "+new A.a6(c,new A.b9n(),b).aM(0,"\u060c ")
+a="\u0627\u0644\u062a\u0642\u064a\u064a\u0645: "+new A.a6(c,new A.b9n(),b).aM(0,"\u060c ")
 b="Tested: "+new A.a6(c,new A.b9o(),b).aM(0,", ")
 d.push(A.d($.b===B.b?b:a,a1,a1,a1,a1,a1,a1,a1,a1,a1))}c=h.y
 if(c.length!==0){b="\u0627\u0644\u062a\u0648\u0635\u064a\u0627\u062a: "+c
@@ -137427,8 +137427,8 @@ r=A.dh(p.geS())
 l=l.ghi()?"attendance "+B.e.ag(l.gfL()*100)+"%":"no roll call"
 g="App figures, last 30 days: hifz "+n+" \xb7 review "+r+" \xb7 "+l+" \xb7 level "+A.zP(g)
 o.push(A.c6(new A.Z(B.aF,A.d($.b===B.b?g:k,a4,a4,a4,a4,a4,B.av,a4,a4,a4),a4),a4,a4,a4,a4,a4))}if(q){r=$.b===B.b
-q=A.d(r?"Tested: those who recited to you (optional)":"\u0627\u0644\u0633\u064e\u0651\u0628\u0631: \u0645\u0646 \u0633\u0645\u0651\u0639 \u0623\u0645\u0627\u0645\u0643 (\u0627\u062e\u062a\u064a\u0627\u0631\u064a)",a4,a4,a4,a4,a4,B.an,a4,a4,a4)
-q=A.a([B.X,q,A.d(r?"For each student: pick a grade out of 10, or tap \xabOn the Mushaf\xbb to hear them on the Mushaf and mark their mistakes, and a grade is suggested. Probe mistakes stay in this report, not the student's record.":"\u0644\u0643\u0644 \u0637\u0627\u0644\u0628: \u0627\u062e\u062a\u0631 \u062f\u0631\u062c\u062a\u0647 \u0645\u0646 \u0661\u0660 \u0645\u0646 \u0627\u0644\u0642\u0627\u0626\u0645\u0629\u060c \u0623\u0648 \u0627\u0636\u063a\u0637 \xab\u0639\u0644\u0649 \u0627\u0644\u0645\u0635\u062d\u0641\xbb \u0644\u062a\u0633\u0645\u0639\u0647 \u0639\u0644\u0649 \u0627\u0644\u0645\u0635\u062d\u0641 \u0648\u062a\u064f\u0633\u062c\u0651\u0644 \u0623\u062e\u0637\u0627\u0621\u0647\u060c \u0641\u062a\u064f\u0642\u062a\u0631\u062d \u0627\u0644\u062f\u0631\u062c\u0629. \u0623\u062e\u0637\u0627\u0621 \u0627\u0644\u0633\u0628\u0631 \u062a\u0628\u0642\u0649 \u0641\u064a \u0647\u0630\u0627 \u0627\u0644\u062a\u0642\u0631\u064a\u0631\u060c \u0648\u0644\u0627 \u062a\u062f\u062e\u0644 \u0633\u062c\u0644 \u0627\u0644\u0637\u0627\u0644\u0628.",a4,a4,a4,a4,a4,B.aoK,a4,a4,a4)],m)
+q=A.d(r?"Tested: those who recited to you (optional)":"\u062a\u0642\u064a\u064a\u0645 \u0627\u0644\u0637\u0644\u0627\u0628: \u0645\u0646 \u0633\u0645\u0651\u0639 \u0623\u0645\u0627\u0645\u0643 (\u0627\u062e\u062a\u064a\u0627\u0631\u064a)",a4,a4,a4,a4,a4,B.an,a4,a4,a4)
+q=A.a([B.X,q,A.d(r?"For each student: pick a grade out of 10, or tap \xabOn the Mushaf\xbb to hear them on the Mushaf and mark their mistakes, and a grade is suggested. Probe mistakes stay in this report, not the student's record.":"\u0644\u0643\u0644 \u0637\u0627\u0644\u0628: \u0627\u062e\u062a\u0631 \u062f\u0631\u062c\u062a\u0647 \u0645\u0646 \u0661\u0660 \u0645\u0646 \u0627\u0644\u0642\u0627\u0626\u0645\u0629\u060c \u0623\u0648 \u0627\u0636\u063a\u0637 \xab\u0639\u0644\u0649 \u0627\u0644\u0645\u0635\u062d\u0641\xbb \u0644\u062a\u0633\u0645\u0639\u0647 \u0639\u0644\u0649 \u0627\u0644\u0645\u0635\u062d\u0641 \u0648\u062a\u064f\u0633\u062c\u0651\u0644 \u0623\u062e\u0637\u0627\u0621\u0647\u060c \u0641\u062a\u064f\u0642\u062a\u0631\u062d \u0627\u0644\u062f\u0631\u062c\u0629. \u0623\u062e\u0637\u0627\u0621 \u0627\u0644\u062a\u0642\u064a\u064a\u0645 \u062a\u0628\u0642\u0649 \u0641\u064a \u0647\u0630\u0627 \u0627\u0644\u062a\u0642\u0631\u064a\u0631\u060c \u0648\u0644\u0627 \u062a\u062f\u062e\u0644 \u0633\u062c\u0644 \u0627\u0644\u0637\u0627\u0644\u0628.",a4,a4,a4,a4,a4,B.aoK,a4,a4,a4)],m)
 for(r=s.giN(),n=r.length,l=t.CB,k=t.kZ,g=t.sd,f=a3.w,e=a3.x,j=0;j<r.length;r.length===n||(0,A.v)(r),++j){d=r[j]
 c=d.a
 b=e.h(0,c)
@@ -137436,7 +137436,7 @@ a=d.b
 if(b==null)b=a
 else{b=e.h(0,c)
 b.toString
-b=a+" (\u0633\u0628\u0631: "+A.bM(B.c3,A.beG(b))+")"
+b=a+" (\u062a\u0642\u064a\u064a\u0645: "+A.bM(B.c3,A.beG(b))+")"
 a=d.b
 a0=e.h(0,c)
 a0.toString
@@ -138930,7 +138930,7 @@ var $async$C4=A.n(function(a,b){if(a===1)return A.j(b,r)
 for(;;)switch(s){case 0:k=q.c
 k.toString
 p=q.a.c
-o=$.b===B.b?"Probe on":"\u0627\u0644\u0633\u0628\u0631 \u0641\u064a"
+o=$.b===B.b?"Assessment on":"\u0627\u0644\u062a\u0642\u064a\u064a\u0645 \u0641\u064a"
 n=q.f
 if(n==null)n=78
 m=q.r
@@ -138992,8 +138992,8 @@ s="\u0632\u064a\u0627\u062f\u0629: "+a
 r="More: "+a
 m=m?r:s
 return A.b4(A.a([p,o,n,A.cn(q,q,q,B.m6,q,q,b<d?new A.aZl(this,e,b):q,q,q,q,m,q)],t.p),B.o,B.h,B.k,0)},
-D(a){var s,r,q,p,o,n,m,l,k,j,i,h,g=this,f=null,e=g.a.e.b,d="\u0633\u0628\u0631 "+e
-e="Probe: "+e
+D(a){var s,r,q,p,o,n,m,l,k,j,i,h,g=this,f=null,e=g.a.e.b,d="\u062a\u0642\u064a\u064a\u0645 "+e
+e="Assessment: "+e
 e=A.d8(f,f,f,f,f,f,f,f,f,A.d($.b===B.b?e:d,f,f,f,f,f,f,f,f,f),f)
 d=t.p
 s=A.a([],d)
@@ -139024,7 +139024,7 @@ r=$.b===B.b?"Ayat per question":"\u0622\u064a\u0627\u062a \u0643\u0644 \u0633\u0
 d.push(g.a67(r,g.x,1,20,new A.aZq(g)))
 d.push(B.X)
 r=g.ga66().length===0?f:g.gaEH()
-d.push(A.ly(B.r8,f,A.d($.b===B.b?"Start the probe":"\u0627\u0628\u062f\u0623 \u0627\u0644\u0633\u0628\u0631",f,f,f,f,f,f,f,f,f),r,A.cS(f,f,B.ex,f,f,f,f)))
+d.push(A.ly(B.r8,f,A.d($.b===B.b?"Start the assessment":"\u0627\u0628\u062f\u0623 \u0627\u0644\u062a\u0642\u064a\u064a\u0645",f,f,f,f,f,f,f,f,f),r,A.cS(f,f,B.ex,f,f,f,f)))
 d.push(B.N)
 d.push(A.d($.b===B.b?"The Mushaf opens at random places. Mark the mistakes, then \xabDone\xbb. They stay in the visit report, not the student's record, and do not move their place.":"\u064a\u0641\u062a\u062d \u0627\u0644\u0645\u0635\u062d\u0641 \u0639\u0644\u0649 \u0645\u0648\u0627\u0636\u0639 \u0639\u0634\u0648\u0627\u0626\u064a\u0629. \u0633\u062c\u0651\u0644 \u0627\u0644\u0623\u062e\u0637\u0627\u0621 \u062b\u0645 \xab\u062a\u0645\xbb. \u062a\u0628\u0642\u0649 \u0641\u064a \u062a\u0642\u0631\u064a\u0631 \u0627\u0644\u0632\u064a\u0627\u0631\u0629\u060c \u0648\u0644\u0627 \u062a\u062f\u062e\u0644 \u0633\u062c\u0644 \u0627\u0644\u0637\u0627\u0644\u0628 \u0648\u0644\u0627 \u062a\u063a\u064a\u0651\u0631 \u0645\u0648\u0636\u0639\u0647.",f,f,f,f,f,B.aN,f,f,f))
 B.c.N(s,d)}else{r=A.a([],d)
@@ -139066,7 +139066,7 @@ r.push(new A.cQ(f,f,f,f,A.bb(!1,f,f,f,!0,f,f,f,!0,f,p,f,f,f,f,f,!1,f,f,f,f,o,f,q
 q=d.a===0?f:g.gauA()
 p=A.cS(f,f,B.ex,f,f,f,f)
 if(d.a===0)d=$.b===B.b?"Hear one question at least":"\u0633\u0645\u0651\u0639 \u0633\u0624\u0627\u0644\u064b\u0627 \u0648\u0627\u062d\u062f\u064b\u0627 \u0639\u0644\u0649 \u0627\u0644\u0623\u0642\u0644"
-else{d="\u0627\u0639\u062a\u0645\u0627\u062f \u0627\u0644\u0633\u0628\u0631 (\u0627\u0644\u062f\u0631\u062c\u0629 \u0627\u0644\u0645\u0642\u062a\u0631\u062d\u0629 "+g.gTa()+" \u0645\u0646 \u0661\u0660)"
+else{d="\u0627\u0639\u062a\u0645\u0627\u062f \u0627\u0644\u062a\u0642\u064a\u064a\u0645 (\u0627\u0644\u062f\u0631\u062c\u0629 \u0627\u0644\u0645\u0642\u062a\u0631\u062d\u0629 "+g.gTa()+" \u0645\u0646 \u0661\u0660)"
 o="Use the probe (suggested grade "+g.gTa()+" of 10)"
 if($.b===B.b)d=o}r.push(A.b8(A.d(d,f,f,f,f,f,f,f,f,f),f,q,p))
 B.c.N(s,r)}return A.cL(e,f,A.ct(s,f,B.q2,f,!1),f)}}
@@ -139086,7 +139086,7 @@ r=s.b
 s=s.a
 q=""+(this.c+1)
 o=""+o.y.length
-p="\u0627\u0644\u0633\u0628\u0631 \xb7 \u0627\u0644\u0633\u0624\u0627\u0644 "+q+" \u0645\u0646 "+o
+p="\u062a\u0642\u064a\u064a\u0645 \u0627\u0644\u0645\u0634\u0631\u0641 \xb7 \u0627\u0644\u0633\u0624\u0627\u0644 "+q+" \u0645\u0646 "+o
 o="Probe \xb7 Question "+q+" of "+o
 return A.Ja(!0,l,B.dJ,null,$.b===B.b?o:p,null,r,s,m,n)},
 $S:89}
@@ -141422,7 +141422,7 @@ p.push(A.aL(A.d($.b===B.b?"Forgot your password?":"\u0646\u0633\u064a\u062a \u06
 p.push(B.al5)
 p.push(new A.Hb(r.a.c,q))
 p.push(B.bu)
-p.push(A.d(($.b===B.b?"Version":"\u0627\u0644\u0625\u0635\u062f\u0627\u0631")+" cde16c7 \xb7 2026-12-09",q,q,q,q,q,B.u3,B.ac,q,q))
+p.push(A.d(($.b===B.b?"Version":"\u0627\u0644\u0625\u0635\u062f\u0627\u0631")+" 89bfd45 \xb7 2026-12-09",q,q,q,q,q,B.u3,B.ac,q,q))
 return A.cL(n,q,A.ct(p,q,B.cb,q,!1),q)}}
 A.aTY.prototype={
 $0(){return this.a.r=!0},
@@ -142660,7 +142660,7 @@ a2(){this.aoo()
 this.a.c.cQ("supervisor_home")},
 gl3(){return this.a.c},
 gl2(){return"supervisor_home_2"},
-gkr(){var s,r,q,p=this,o=p.e,n=o[0],m=$.b===B.b,l=m?"Welcome, halaqa supervisor. Here are all the school's halaqas, to read only: nothing is changed or deleted.":"\u0623\u0647\u0644\u064b\u0627 \u0628\u0643 \u0645\u0634\u0631\u0641\u064b\u0627 \u0644\u0644\u062d\u0644\u0642\u0627\u062a. \u0647\u0646\u0627 \u062d\u0644\u0642\u0627\u062a \u0627\u0644\u0645\u062f\u0631\u0633\u0629 \u0643\u0644\u0647\u0627\u060c \u0644\u0644\u0627\u0637\u0644\u0627\u0639 \u0641\u0642\u0637: \u0644\u0627 \u062a\u0639\u062f\u064a\u0644 \u0648\u0644\u0627 \u062d\u0630\u0641.",k=m?"School dashboard: the school's numbers today, or for a week, a month or days you pick.":"\u0644\u0648\u062d\u0629 \u0627\u0644\u0645\u062f\u0631\u0633\u0629: \u0623\u0631\u0642\u0627\u0645 \u0627\u0644\u0645\u062f\u0631\u0633\u0629 \u0627\u0644\u064a\u0648\u0645 \u0623\u0648 \u0641\u064a \u0623\u0633\u0628\u0648\u0639 \u0623\u0648 \u0634\u0647\u0631 \u0623\u0648 \u0623\u064a\u0627\u0645 \u062a\u062e\u062a\u0627\u0631\u0647\u0627.",j=m?"New visit report: after visiting a halaqa, record whom you heard and their grades (or probe them on the Mushaf), your marks and recommendations.":"\u062a\u0642\u0631\u064a\u0631 \u0632\u064a\u0627\u0631\u0629 \u062c\u062f\u064a\u062f: \u0628\u0639\u062f \u0632\u064a\u0627\u0631\u062a\u0643 \u0644\u062d\u0644\u0642\u0629 \u0633\u062c\u0651\u0644 \u0645\u0646 \u0633\u0645\u0639\u062a \u0644\u0647\u0645 \u0648\u062f\u0631\u062c\u0627\u062a\u0647\u0645 (\u0623\u0648 \u0633\u0628\u0631\u0647\u0645 \u0639\u0644\u0649 \u0627\u0644\u0645\u0635\u062d\u0641)\u060c \u0648\u062a\u0642\u064a\u064a\u0645\u0643 \u0648\u062a\u0648\u0635\u064a\u0627\u062a\u0643.",i=m?"Notes and reports: your notes to the manager and halaqas, and your earlier reports.":"\u0627\u0644\u0645\u0644\u0627\u062d\u0638\u0627\u062a \u0648\u0627\u0644\u062a\u0642\u0627\u0631\u064a\u0631: \u0645\u0644\u0627\u062d\u0638\u0627\u062a\u0643 \u0644\u0644\u0645\u062f\u064a\u0631 \u0648\u0644\u0644\u062d\u0644\u0642\u0627\u062a\u060c \u0648\u062a\u0642\u0627\u0631\u064a\u0631\u0643 \u0627\u0644\u0633\u0627\u0628\u0642\u0629.",h=m?"Tap any halaqa to see its students: their recitation, mistakes and attendance.":"\u0627\u0636\u063a\u0637 \u0623\u064a \u062d\u0644\u0642\u0629 \u0644\u062a\u0631\u0649 \u0637\u0644\u0627\u0628\u0647\u0627: \u062a\u0633\u0645\u064a\u0639\u0647\u0645 \u0648\u0623\u062e\u0637\u0627\u0621\u0647\u0645 \u0648\u062d\u0636\u0648\u0631\u0647\u0645.",g=o[1],f=m?"Analysis: who needs support, who stopped reciting, who improved, and the hardest pages.":"\u0627\u0644\u062a\u062d\u0644\u064a\u0644: \u0645\u0646 \u064a\u062d\u062a\u0627\u062c \u0645\u062a\u0627\u0628\u0639\u0629\u060c \u0648\u0645\u0646 \u062a\u0648\u0642\u0651\u0641 \u0639\u0646 \u0627\u0644\u062a\u0633\u0645\u064a\u0639\u060c \u0648\u0645\u0646 \u062a\u062d\u0633\u0651\u0646\u060c \u0648\u0623\u0635\u0639\u0628 \u0627\u0644\u0635\u0641\u062d\u0627\u062a."
+gkr(){var s,r,q,p=this,o=p.e,n=o[0],m=$.b===B.b,l=m?"Welcome, halaqa supervisor. Here are all the school's halaqas, to read only: nothing is changed or deleted.":"\u0623\u0647\u0644\u064b\u0627 \u0628\u0643 \u0645\u0634\u0631\u0641\u064b\u0627 \u0644\u0644\u062d\u0644\u0642\u0627\u062a. \u0647\u0646\u0627 \u062d\u0644\u0642\u0627\u062a \u0627\u0644\u0645\u062f\u0631\u0633\u0629 \u0643\u0644\u0647\u0627\u060c \u0644\u0644\u0627\u0637\u0644\u0627\u0639 \u0641\u0642\u0637: \u0644\u0627 \u062a\u0639\u062f\u064a\u0644 \u0648\u0644\u0627 \u062d\u0630\u0641.",k=m?"School dashboard: the school's numbers today, or for a week, a month or days you pick.":"\u0644\u0648\u062d\u0629 \u0627\u0644\u0645\u062f\u0631\u0633\u0629: \u0623\u0631\u0642\u0627\u0645 \u0627\u0644\u0645\u062f\u0631\u0633\u0629 \u0627\u0644\u064a\u0648\u0645 \u0623\u0648 \u0641\u064a \u0623\u0633\u0628\u0648\u0639 \u0623\u0648 \u0634\u0647\u0631 \u0623\u0648 \u0623\u064a\u0627\u0645 \u062a\u062e\u062a\u0627\u0631\u0647\u0627.",j=m?"New visit report: after visiting a halaqa, record whom you heard and their grades (or probe them on the Mushaf), your marks and recommendations.":"\u062a\u0642\u0631\u064a\u0631 \u0632\u064a\u0627\u0631\u0629 \u062c\u062f\u064a\u062f: \u0628\u0639\u062f \u0632\u064a\u0627\u0631\u062a\u0643 \u0644\u062d\u0644\u0642\u0629 \u0633\u062c\u0651\u0644 \u0645\u0646 \u0633\u0645\u0639\u062a \u0644\u0647\u0645 \u0648\u062f\u0631\u062c\u0627\u062a\u0647\u0645 (\u0623\u0648 \u062a\u0642\u064a\u064a\u0645\u0647\u0645 \u0639\u0644\u0649 \u0627\u0644\u0645\u0635\u062d\u0641)\u060c \u0648\u062a\u0642\u064a\u064a\u0645\u0643 \u0648\u062a\u0648\u0635\u064a\u0627\u062a\u0643.",i=m?"Notes and reports: your notes to the manager and halaqas, and your earlier reports.":"\u0627\u0644\u0645\u0644\u0627\u062d\u0638\u0627\u062a \u0648\u0627\u0644\u062a\u0642\u0627\u0631\u064a\u0631: \u0645\u0644\u0627\u062d\u0638\u0627\u062a\u0643 \u0644\u0644\u0645\u062f\u064a\u0631 \u0648\u0644\u0644\u062d\u0644\u0642\u0627\u062a\u060c \u0648\u062a\u0642\u0627\u0631\u064a\u0631\u0643 \u0627\u0644\u0633\u0627\u0628\u0642\u0629.",h=m?"Tap any halaqa to see its students: their recitation, mistakes and attendance.":"\u0627\u0636\u063a\u0637 \u0623\u064a \u062d\u0644\u0642\u0629 \u0644\u062a\u0631\u0649 \u0637\u0644\u0627\u0628\u0647\u0627: \u062a\u0633\u0645\u064a\u0639\u0647\u0645 \u0648\u0623\u062e\u0637\u0627\u0621\u0647\u0645 \u0648\u062d\u0636\u0648\u0631\u0647\u0645.",g=o[1],f=m?"Analysis: who needs support, who stopped reciting, who improved, and the hardest pages.":"\u0627\u0644\u062a\u062d\u0644\u064a\u0644: \u0645\u0646 \u064a\u062d\u062a\u0627\u062c \u0645\u062a\u0627\u0628\u0639\u0629\u060c \u0648\u0645\u0646 \u062a\u0648\u0642\u0651\u0641 \u0639\u0646 \u0627\u0644\u062a\u0633\u0645\u064a\u0639\u060c \u0648\u0645\u0646 \u062a\u062d\u0633\u0651\u0646\u060c \u0648\u0623\u0635\u0639\u0628 \u0627\u0644\u0635\u0641\u062d\u0627\u062a."
 o=o[2]
 s=m?"Exams: nominations and results. A nomination waiting over 14 days for a date: tell the manager in one tap.":"\u0627\u0644\u0627\u062e\u062a\u0628\u0627\u0631\u0627\u062a: \u062a\u0631\u0634\u064a\u062d\u0627\u062a \u0627\u0644\u0637\u0644\u0627\u0628 \u0648\u0646\u062a\u0627\u0626\u062c\u0647\u0645. \u0648\u0645\u0646 \u0627\u0646\u062a\u0638\u0631 \u0645\u0648\u0639\u062f\u064b\u0627 \u0623\u0643\u062b\u0631 \u0645\u0646 \u0661\u0664 \u064a\u0648\u0645\u064b\u0627 \u062a\u0646\u0628\u0651\u0647 \u0627\u0644\u0645\u062f\u064a\u0631 \u0625\u0644\u064a\u0647 \u0628\u0636\u063a\u0637\u0629."
 r=m?"Notes and visits: write your notes to the manager, and record a report of each halaqa visit.":"\u0627\u0644\u0645\u0644\u0627\u062d\u0638\u0627\u062a \u0648\u0627\u0644\u0632\u064a\u0627\u0631\u0627\u062a: \u0627\u0643\u062a\u0628 \u0645\u0644\u0627\u062d\u0638\u0627\u062a\u0643 \u0644\u0644\u0645\u062f\u064a\u0631\u060c \u0648\u0633\u062c\u0651\u0644 \u062a\u0642\u0631\u064a\u0631 \u0643\u0644 \u0632\u064a\u0627\u0631\u0629 \u0644\u062d\u0644\u0642\u0629."
@@ -151088,9 +151088,9 @@ B.a8h=s(["pred Kristusom","po Kristusu"],t.s)
 B.De=s(["ianuarie","februarie","martie","aprilie","mai","iunie","iulie","august","septembrie","octombrie","noiembrie","decembrie"],t.s)
 B.mS=s(["\u043d","\u043f","\u0432","\u0441","\u0447","\u043f","\u0441"],t.s)
 B.a8i=s(["\u17a2\u17b6\u1791\u17b7\u178f\u17d2\u1799","\u1785\u17d0\u1793\u17d2\u1791","\u17a2\u1784\u17d2\u1782\u17b6\u179a","\u1796\u17bb\u1792","\u1796\u17d2\u179a\u17a0\u179f\u17d2\u1794\u178f\u17b7\u17cd","\u179f\u17bb\u1780\u17d2\u179a","\u179f\u17c5\u179a\u17cd"],t.s)
-B.agI=new A.J(B.kX,"\u0627\u0644\u0639\u0631\u0628\u064a\u0629")
-B.agO=new A.J(B.b,"English")
-B.a8j=s([B.agI,B.agO],A.at("z<+(lk,o)>"))
+B.agJ=new A.J(B.kX,"\u0627\u0644\u0639\u0631\u0628\u064a\u0629")
+B.agP=new A.J(B.b,"English")
+B.a8j=s([B.agJ,B.agP],A.at("z<+(lk,o)>"))
 B.Df=s(["yan","fev","mar","apr","may","iyn","iyl","avq","sen","okt","noy","dek"],t.s)
 B.a8k=s(["H \u0ec2\u0ea1\u0e87 m \u0e99\u0eb2\u0e97\u0eb5 ss \u0ea7\u0eb4\u0e99\u0eb2\u0e97\u0eb5 zzzz","H \u0ec2\u0ea1\u0e87 m \u0e99\u0eb2\u0e97\u0eb5 ss \u0ea7\u0eb4\u0e99\u0eb2\u0e97\u0eb5 z","H:mm:ss","H:mm"],t.s)
 B.Dg=s(["\u0b9e\u0bbe\u0baf\u0bbf.","\u0ba4\u0bbf\u0b99\u0bcd.","\u0b9a\u0bc6\u0bb5\u0bcd.","\u0baa\u0bc1\u0ba4.","\u0bb5\u0bbf\u0baf\u0bbe.","\u0bb5\u0bc6\u0bb3\u0bcd.","\u0b9a\u0ba9\u0bbf"],t.s)
@@ -151371,13 +151371,13 @@ B.Eo=s(["jan","feb","mar","apr","m\xe1j","j\xfan","j\xfal","aug","sep","okt","no
 B.Ep=s(["s\xf6ndag","m\xe5ndag","tisdag","onsdag","torsdag","fredag","l\xf6rdag"],t.s)
 B.aak=s(["ah:mm:ss [zzzz]","ah:mm:ss [z]","ah:mm:ss","ah:mm"],t.s)
 B.aal=s(["Qu\xfd 1","Qu\xfd 2","Qu\xfd 3","Qu\xfd 4"],t.s)
-B.agQ=new A.J("\u062d\u0641\u0638 \u062c\u0632\u0621 \u0639\u0645\u0651","Hifz of Juz' Amma")
+B.agR=new A.J("\u062d\u0641\u0638 \u062c\u0632\u0621 \u0639\u0645\u0651","Hifz of Juz' Amma")
 B.ahL=new A.J("\u062d\u0641\u0638 \u062c\u0632\u0621 \u062a\u0628\u0627\u0631\u0643","Hifz of Juz Tabarak")
 B.ahi=new A.J("\u062d\u0641\u0638 \u0633\u0648\u0631\u0629 \u0627\u0644\u0628\u0642\u0631\u0629","Hifz of Surah Al-Baqarah")
 B.ahh=new A.J("\u062d\u0641\u0638 \u062e\u0645\u0633\u0629 \u0623\u062c\u0632\u0627\u0621","Hifz of five juz")
-B.ah6=new A.J("\u062d\u0641\u0638 \u0639\u0634\u0631\u0629 \u0623\u062c\u0632\u0627\u0621","Hifz of ten juz")
+B.ah7=new A.J("\u062d\u0641\u0638 \u0639\u0634\u0631\u0629 \u0623\u062c\u0632\u0627\u0621","Hifz of ten juz")
 B.ahY=new A.J("\u062d\u0641\u0638 \u0627\u0644\u0642\u0631\u0622\u0646 \u0627\u0644\u0643\u0631\u064a\u0645 \u0643\u0627\u0645\u0644\u064b\u0627","Hifz of the whole Quran")
-B.aam=s([B.agQ,B.ahL,B.ahi,B.ahh,B.ah6,B.ahY],t.Wy)
+B.aam=s([B.agR,B.ahL,B.ahi,B.ahh,B.ah7,B.ahY],t.Wy)
 B.aan=s(["Prvi kvartal","Drugi kvartal","Tre\u0107i kvartal","\u010cetvrti kvartal"],t.s)
 B.aao=s(["\u041d\u044f\u043c","\u0414\u0430\u0432\u0430\u0430","\u041c\u044f\u0433\u043c\u0430\u0440","\u041b\u0445\u0430\u0433\u0432\u0430","\u041f\u04af\u0440\u044d\u0432","\u0411\u0430\u0430\u0441\u0430\u043d","\u0411\u044f\u043c\u0431\u0430"],t.s)
 B.Eq=s([31,-1,31,30,31,30,31,31,30,31,30,31],t.t)
@@ -151395,19 +151395,19 @@ B.aat=s(["\u043f\u0440. \u043d. \u0435.","\u043d. \u0435."],t.s)
 B.aau=s([0.015176349177441876,0.045529047532325624,0.07588174588720938,0.10623444424209313,0.13658714259697685,0.16693984095186062,0.19729253930674434,0.2276452376616281,0.2579979360165119,0.28835063437139563,0.3188300904430532,0.350925934958123,0.3848314933096426,0.42057480301049466,0.458183274052838,0.4976837250274023,0.5391024159806381,0.5824650784040898,0.6277969426914107,0.6751227633498623,0.7244668422128921,0.775853049866786,0.829304845476233,0.8848452951698498,0.942497089126609,1.0022825574869039,1.0642236851973577,1.1283421258858297,1.1946592148522128,1.2631959812511864,1.3339731595349034,1.407011200216447,1.4823302800086415,1.5599503113873272,1.6398909516233677,1.7221716113234105,1.8068114625156377,1.8938294463134073,1.9832442801866852,2.075074464868551,2.1693382909216234,2.2660538449872063,2.36523901573795,2.4669114995532007,2.5710888059345764,2.6777882626779785,2.7870270208169257,2.898822059350997,3.0131901897720907,3.1301480604002863,3.2497121605402226,3.3718988244681087,3.4967242352587946,3.624204428461639,3.754355295633311,3.887192587735158,4.022731918402185,4.160988767090289,4.301978482107941,4.445716283538092,4.592217266055746,4.741496401646282,4.893568542229298,5.048448422192488,5.20615066083972,5.3666897647573375,5.5300801301023865,5.696336044816294,5.865471690767354,6.037501145825082,6.212438385869475,6.390297286737924,6.571091626112461,6.7548350853498045,6.941541251256611,7.131223617812143,7.323895587840543,7.5195704746346665,7.7182615035334345,7.919981813454504,8.124744458384042,8.332562408825165,8.543448553206703,8.757415699253682,8.974476575321063,9.194643831691977,9.417930041841839,9.644347703669503,9.873909240696694,10.106627003236781,10.342513269534024,10.58158024687427,10.8238400726681,11.069304815507364,11.317986476196008,11.569896988756009,11.825048221409341,12.083451977536606,12.345119996613247,12.610063955123938,12.878295467455942,13.149826086772048,13.42466730586372,13.702830557985108,13.984327217668513,14.269168601521828,14.55736596900856,14.848930523210871,15.143873411576273,15.44220572664832,15.743938506781891,16.04908273684337,16.35764934889634,16.66964922287304,16.985093187232053,17.30399201960269,17.62635644741625,17.95219714852476,18.281524751807332,18.614349837764564,18.95068293910138,19.290534541298456,19.633915083172692,19.98083495742689,20.331304511189067,20.685334046541502,21.042933821039977,21.404114048223256,21.76888489811322,22.137256497705877,22.50923893145328,22.884842241736916,23.264076429332462,23.6469514538663,24.033477234264016,24.42366364919083,24.817520537484558,25.21505769858089,25.61628489293138,26.021211842414342,26.429848230738664,26.842203703840827,27.258287870275353,27.678110301598522,28.10168053274597,28.529008062403893,28.96010235337422,29.39497283293396,29.83362889318845,30.276079891419332,30.722335150426627,31.172403958865512,31.62629557157785,32.08401920991837,32.54558406207592,33.010999283389665,33.4802739966603,33.953417292456834,34.430438229418264,34.911345834551085,35.39614910352207,35.88485700094671,36.37747846067349,36.87402238606382,37.37449765026789,37.87891309649659,38.38727753828926,38.89959975977785,39.41588851594697,39.93615253289054,40.460400508064545,40.98864111053629,41.520882981230194,42.05713473317016,42.597404951718396,43.141702194811224,43.6900349931913,44.24241185063697,44.798841244188324,45.35933162437017,45.92389141541209,46.49252901546552,47.065252796817916,47.64207110610409,48.22299226451468,48.808024568002054,49.3971762874833,49.9904556690408,50.587870934119984,51.189430279724725,51.79514187861014,52.40501387947288,53.0190544071392,53.637271562750364,54.259673423945976,54.88626804504493,55.517063457223934,56.15206766869424,56.79128866487574,57.43473440856916,58.08241284012621,58.734331877617365,59.39049941699807,60.05092333227251,60.715611475655585,61.38457167773311,62.057811747619894,62.7353394731159,63.417162620860914,64.10328893648692,64.79372614476921,65.48848194977529,66.18756403501224,66.89098006357258,67.59873767827808,68.31084450182222,69.02730813691093,69.74813616640164,70.47333615344107,71.20291564160104,71.93688215501312,72.67524319850172,73.41800625771542,74.16517879925733,74.9167682708136,75.67278210128072,76.43322770089146,77.1981124613393,77.96744375590167,78.74122893956174,79.51947534912904,80.30219030335869,81.08938110306934,81.88105503125999,82.67721935322541,83.4778813166706,84.28304815182372,85.09272707154808,85.90692527145302,86.72564993000343,87.54890820862819,88.3767072518277,89.2090541872801,90.04595612594655,90.88742016217518,91.73345337380438,92.58406282226491,93.43925555268066,94.29903859396902,95.16341895893969,96.03240364439274,96.9059996312159,97.78421388448044,98.6670533535366,99.55452497210776],t.n)
 B.Ew=s(["Domh","Luan","M\xe1irt","C\xe9ad","D\xe9ar","Aoine","Sath"],t.s)
 B.ahC=new A.J(0.7078,8.3194)
-B.agY=new A.J(0.7895,2.4523)
+B.agZ=new A.J(0.7895,2.4523)
 B.ai5=new A.J(0.8379,1.8528)
-B.agL=new A.J(0.8701,1.6891)
+B.agM=new A.J(0.8701,1.6891)
 B.ahr=new A.J(0.8932,1.5806)
-B.agR=new A.J(0.9107,1.5043)
-B.agV=new A.J(0.9244,1.447)
-B.agU=new A.J(0.9355,1.4037)
+B.agS=new A.J(0.9107,1.5043)
+B.agW=new A.J(0.9244,1.447)
+B.agV=new A.J(0.9355,1.4037)
 B.aht=new A.J(0.9448,1.3701)
-B.agG=new A.J(0.9526,1.3431)
-B.ah7=new A.J(0.9594,1.3212)
+B.agH=new A.J(0.9526,1.3431)
+B.ah8=new A.J(0.9594,1.3212)
 B.ahx=new A.J(0.9653,1.3032)
 B.ahM=new A.J(0.9705,1.288)
-B.Ex=s([B.ahC,B.agY,B.ai5,B.agL,B.ahr,B.agR,B.agV,B.agU,B.aht,B.agG,B.ah7,B.ahx,B.ahM],A.at("z<+(S,S)>"))
+B.Ex=s([B.ahC,B.agZ,B.ai5,B.agM,B.ahr,B.agS,B.agW,B.agV,B.aht,B.agH,B.ah8,B.ahx,B.ahM],A.at("z<+(S,S)>"))
 B.aaw=s(["\u09aa\u09cd\u09f0\u09a5\u09ae \u09a4\u09bf\u09a8\u09bf\u09ae\u09be\u09b9","\u09a6\u09cd\u09ac\u09bf\u09a4\u09c0\u09af\u09bc \u09a4\u09bf\u09a8\u09bf\u09ae\u09be\u09b9","\u09a4\u09c3\u09a4\u09c0\u09af\u09bc \u09a4\u09bf\u09a8\u09bf\u09ae\u09be\u09b9","\u099a\u09a4\u09c1\u09f0\u09cd\u09a5 \u09a4\u09bf\u09a8\u09bf\u09ae\u09be\u09b9"],t.s)
 B.Ey=s(["sk","pr","an","tr","kt","pn","\u0161t"],t.s)
 B.Ez=s(["januar","februar","marec","april","maj","junij","julij","avgust","september","oktober","november","december"],t.s)
@@ -151529,12 +151529,12 @@ B.n6=new A.u(4294967309)
 B.kp=new A.aM(B.n6,!1,!1,!1,!1,B.I)
 B.Jv=new A.cm([B.tv,B.O,B.ts,B.O,B.tt,B.O,B.tu,B.O,B.ON,B.O,B.OK,B.O,B.OL,B.O,B.OM,B.O,B.fe,B.O,B.fb,B.O,B.fc,B.O,B.fd,B.O,B.OO,B.O,B.OP,B.O,B.OS,B.O,B.OT,B.O,B.kn,B.O,B.kp,B.O],t.Fp)
 B.aeE={manager:0,deputy:1,teacher:2,supervisor:3,supporter:4}
-B.ah2=new A.J("\u0627\u0644\u0645\u062f\u064a\u0631","Manager")
+B.ah3=new A.J("\u0627\u0644\u0645\u062f\u064a\u0631","Manager")
 B.ahp=new A.J("\u0627\u0644\u0646\u0627\u0626\u0628","Deputy")
 B.ai3=new A.J("\u0627\u0644\u0645\u0639\u0644\u0645","Teacher")
-B.ah3=new A.J("\u0627\u0644\u0645\u0634\u0631\u0641","Supervisor")
+B.ah4=new A.J("\u0627\u0644\u0645\u0634\u0631\u0641","Supervisor")
 B.ahv=new A.J("\u0627\u0644\u062f\u0627\u0639\u0645","Supporter")
-B.Jw=new A.ap(B.aeE,[B.ah2,B.ahp,B.ai3,B.ah3,B.ahv],A.at("ap<o,+(o,o)>"))
+B.Jw=new A.ap(B.aeE,[B.ah3,B.ahp,B.ai3,B.ah4,B.ahv],A.at("ap<o,+(o,o)>"))
 B.aaU=new A.u(33)
 B.aaV=new A.u(34)
 B.aaW=new A.u(35)
@@ -152686,36 +152686,36 @@ B.agz=new A.ww(1,"ok")
 B.agA=new A.ww(2,"error")
 B.agB=new A.ww(3,"timeout")
 B.agC=new A.ayB("2.0.0",1,"v2")
-B.agD=new A.J("\u0631\u0627\u0628\u0637 \u0648\u0644\u064a \u0627\u0644\u0623\u0645\u0631","Parent's link")
+B.agD=new A.J("\u062a\u0642\u064a\u064a\u0645 \u0627\u0644\u0645\u0634\u0631\u0641 \u0639\u0644\u0649 \u0627\u0644\u0645\u0635\u062d\u0641","Supervisor probe on the Mushaf")
+B.agE=new A.J("\u0631\u0627\u0628\u0637 \u0648\u0644\u064a \u0627\u0644\u0623\u0645\u0631","Parent's link")
 B.t5=new A.J(0,0)
-B.agE=new A.J(0,!0)
-B.agF=new A.J("\u062d\u0630\u0641 \u062e\u0637\u0623 \u0645\u0646 \u062a\u0633\u0645\u064a\u0639 \u0645\u062d\u0641\u0648\u0638","Mistake deleted later")
+B.agF=new A.J(0,!0)
+B.agG=new A.J("\u062d\u0630\u0641 \u062e\u0637\u0623 \u0645\u0646 \u062a\u0633\u0645\u064a\u0639 \u0645\u062d\u0641\u0648\u0638","Mistake deleted later")
 B.eA=new A.Lo(2,"collapsed")
-B.agH=new A.J(B.eA,B.eA)
-B.agJ=new A.J("\u0645\u0644\u0627\u062d\u0638\u0629 \u0644\u0644\u0645\u0639\u0644\u0645","Note sent")
-B.agK=new A.J("\u062f\u0639\u0648\u0629 \u062f\u0627\u0639\u0645","Supporter invitation")
-B.agM=new A.J("\u0646\u0648\u0639 \u062e\u0637\u0623 \u062c\u062f\u064a\u062f","New mistake type")
-B.agN=new A.J("\u0631\u0633\u0627\u0644\u0629 \u0644\u0648\u0644\u064a \u0627\u0644\u0623\u0645\u0631","Message to the parent")
-B.agP=new A.J("\u0627\u0644\u0627\u062e\u062a\u0628\u0627\u0631 \u0627\u0644\u0642\u0635\u064a\u0631 (\u0623\u0633\u0626\u0644\u0629)","Quiz")
-B.agS=new A.J("\u062d\u0641\u0638 \u0627\u0644\u0625\u0639\u062f\u0627\u062f\u0627\u062a \u0623\u0648 \u0627\u0644\u0639\u0637\u0644","Settings or breaks saved")
-B.agT=new A.J("\u0646\u062a\u064a\u062c\u0629 \u0627\u062e\u062a\u0628\u0627\u0631","Exam result")
-B.agW=new A.J("\u0637\u0628\u0627\u0639\u0629 \u0623\u0648 \u062a\u0635\u062f\u064a\u0631","Print or export")
-B.agX=new A.J("\u0645\u0644\u0627\u062d\u0638\u0627\u062a \u0644\u0644\u0645\u0637\u0648\u0651\u0631","Feedback")
-B.agZ=new A.J("\u062a\u0633\u0645\u064a\u0639 \u0645\u0631\u0627\u062c\u0639\u0629","Review recitation")
-B.ah_=new A.J("\u0627\u062e\u062a\u0628\u0627\u0631 \u0627\u0644\u0625\u062f\u0627\u0631\u0629 \u0639\u0644\u0649 \u0627\u0644\u0645\u0635\u062d\u0641","School exam on the Mushaf")
-B.ah0=new A.J("\u062a\u0631\u0634\u064a\u062d \u0644\u0627\u062e\u062a\u0628\u0627\u0631","Exam nomination")
-B.ah1=new A.J("\u0645\u0634\u0631\u0641\u0648 \u0627\u0644\u062d\u0644\u0642\u0627\u062a","Supervisors")
-B.ah4=new A.J("\u0623\u0631\u0634\u0641\u0629 \u0637\u0627\u0644\u0628","Student archived")
-B.ah5=new A.J("\u0635\u0641\u062d\u0629 \u0627\u0644\u062f\u0627\u0639\u0645","Supporter home")
-B.ah8=new A.J("\u062d\u0644\u0642\u0629 \u062c\u062f\u064a\u062f\u0629","New halaqa")
-B.ah9=new A.J("\u062f\u0639\u0648\u0629 \u0645\u0639\u0644\u0645","Teacher invitation")
-B.aha=new A.J("\u062a\u062d\u062f\u064a\u062f \u0645\u0648\u0639\u062f \u0627\u062e\u062a\u0628\u0627\u0631","Exam scheduled")
-B.ahb=new A.J("\u0644\u0648\u062d\u0629 \u0627\u0644\u0645\u062f\u0631\u0633\u0629","School dashboard")
-B.ahc=new A.J("\u062a\u063a\u064a\u064a\u0631 \u062d\u062c\u0645 \u0627\u0644\u062e\u0637","Text size changed")
-B.ahd=new A.J("\u0627\u0644\u0635\u0641\u062d\u0629 \u0627\u0644\u0631\u0626\u064a\u0633\u064a\u0629 \u0644\u0644\u0645\u062f\u064a\u0631","Manager home")
-B.ahe=new A.J("\u062a\u0639\u062f\u064a\u0644 \u0628\u064a\u0627\u0646\u0627\u062a \u0637\u0627\u0644\u0628","Student edited")
-B.ahf=new A.J(B.a1,0)
-B.ahg=new A.J("\u0633\u0628\u0631 \u0627\u0644\u0645\u0634\u0631\u0641 \u0639\u0644\u0649 \u0627\u0644\u0645\u0635\u062d\u0641","Supervisor probe on the Mushaf")
+B.agI=new A.J(B.eA,B.eA)
+B.agK=new A.J("\u0645\u0644\u0627\u062d\u0638\u0629 \u0644\u0644\u0645\u0639\u0644\u0645","Note sent")
+B.agL=new A.J("\u062f\u0639\u0648\u0629 \u062f\u0627\u0639\u0645","Supporter invitation")
+B.agN=new A.J("\u0646\u0648\u0639 \u062e\u0637\u0623 \u062c\u062f\u064a\u062f","New mistake type")
+B.agO=new A.J("\u0631\u0633\u0627\u0644\u0629 \u0644\u0648\u0644\u064a \u0627\u0644\u0623\u0645\u0631","Message to the parent")
+B.agQ=new A.J("\u0627\u0644\u0627\u062e\u062a\u0628\u0627\u0631 \u0627\u0644\u0642\u0635\u064a\u0631 (\u0623\u0633\u0626\u0644\u0629)","Quiz")
+B.agT=new A.J("\u062d\u0641\u0638 \u0627\u0644\u0625\u0639\u062f\u0627\u062f\u0627\u062a \u0623\u0648 \u0627\u0644\u0639\u0637\u0644","Settings or breaks saved")
+B.agU=new A.J("\u0646\u062a\u064a\u062c\u0629 \u0627\u062e\u062a\u0628\u0627\u0631","Exam result")
+B.agX=new A.J("\u0637\u0628\u0627\u0639\u0629 \u0623\u0648 \u062a\u0635\u062f\u064a\u0631","Print or export")
+B.agY=new A.J("\u0645\u0644\u0627\u062d\u0638\u0627\u062a \u0644\u0644\u0645\u0637\u0648\u0651\u0631","Feedback")
+B.ah_=new A.J("\u062a\u0633\u0645\u064a\u0639 \u0645\u0631\u0627\u062c\u0639\u0629","Review recitation")
+B.ah0=new A.J("\u0627\u062e\u062a\u0628\u0627\u0631 \u0627\u0644\u0625\u062f\u0627\u0631\u0629 \u0639\u0644\u0649 \u0627\u0644\u0645\u0635\u062d\u0641","School exam on the Mushaf")
+B.ah1=new A.J("\u062a\u0631\u0634\u064a\u062d \u0644\u0627\u062e\u062a\u0628\u0627\u0631","Exam nomination")
+B.ah2=new A.J("\u0645\u0634\u0631\u0641\u0648 \u0627\u0644\u062d\u0644\u0642\u0627\u062a","Supervisors")
+B.ah5=new A.J("\u0623\u0631\u0634\u0641\u0629 \u0637\u0627\u0644\u0628","Student archived")
+B.ah6=new A.J("\u0635\u0641\u062d\u0629 \u0627\u0644\u062f\u0627\u0639\u0645","Supporter home")
+B.ah9=new A.J("\u062d\u0644\u0642\u0629 \u062c\u062f\u064a\u062f\u0629","New halaqa")
+B.aha=new A.J("\u062f\u0639\u0648\u0629 \u0645\u0639\u0644\u0645","Teacher invitation")
+B.ahb=new A.J("\u062a\u062d\u062f\u064a\u062f \u0645\u0648\u0639\u062f \u0627\u062e\u062a\u0628\u0627\u0631","Exam scheduled")
+B.ahc=new A.J("\u0644\u0648\u062d\u0629 \u0627\u0644\u0645\u062f\u0631\u0633\u0629","School dashboard")
+B.ahd=new A.J("\u062a\u063a\u064a\u064a\u0631 \u062d\u062c\u0645 \u0627\u0644\u062e\u0637","Text size changed")
+B.ahe=new A.J("\u0627\u0644\u0635\u0641\u062d\u0629 \u0627\u0644\u0631\u0626\u064a\u0633\u064a\u0629 \u0644\u0644\u0645\u062f\u064a\u0631","Manager home")
+B.ahf=new A.J("\u062a\u0639\u062f\u064a\u0644 \u0628\u064a\u0627\u0646\u0627\u062a \u0637\u0627\u0644\u0628","Student edited")
+B.ahg=new A.J(B.a1,0)
 B.ahj=new A.J("\u0625\u0636\u0627\u0641\u0629 \u0641\u0631\u0639 (\u0645\u062f\u0627\u0631\u0633\u064a)","Branch added")
 B.ahk=new A.J("\u062a\u0639\u064a\u064a\u0646 \u0646\u0627\u0626\u0628","Deputy named")
 B.ahl=new A.J("\u0627\u0644\u062f\u0627\u0639\u0645\u0648\u0646","Supporters")
@@ -154765,7 +154765,7 @@ s($,"bTc","bmP",()=>A.bf("^[A-Za-z0-9_.-]{3,32}$",!0,!1))
 s($,"bTd","byE",()=>A.bqJ())
 s($,"bSJ","bmK",()=>A.bqJ())
 s($,"bQH","bx1",()=>A.bf("^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",!0,!1))
-s($,"bTD","aie",()=>A.T(["teacher_home",B.ahs,"manager_home",B.ahd,"halaqa",B.ai9,"recite",B.ahZ,"student_record",B.ai4,"attendance",B.ahB,"halaqa_analysis",B.ahq,"school_dashboard",B.ahb,"stats",B.aia,"exams",B.ahX,"examiner",B.ahO,"quiz",B.agP,"notes",B.ahD,"grading",B.ahU,"breaks",B.ai7,"supervisors",B.ah1,"supporters",B.ahl,"supervisor_home",B.ahN,"supporter_home",B.ah5,"donate",B.ahQ,"recite_hifz",B.ai6,"recite_review",B.agZ,"recite_targeted",B.ahw,"quiz_question",B.ahm,"mistake_delete",B.agF,"activity",B.aho,"parent_link",B.agD,"exam_nominate",B.ah0,"exam_schedule",B.aha,"exam_result",B.agT,"exam_run",B.ah_,"parent_message",B.agN,"visit_probe",B.ahg,"settings_save",B.agS,"mistake_type_add",B.agM,"halaqa_add",B.ah8,"student_add",B.ahu,"student_edit",B.ahe,"student_archive",B.ah4,"transfer",B.aib,"teacher_invite",B.ah9,"password_reset",B.ahW,"deputy_appoint",B.ahk,"branch_add",B.ahj,"branch_link",B.ahT,"note_send",B.agJ,"visit",B.ai1,"print",B.agW,"drive_backup",B.ahV,"feedback",B.agX,"supervisor_invite",B.ahn,"supporter_invite",B.agK,"supporter_report",B.ahz,"language",B.ahP,"theme",B.ai8,"text_size",B.ahc],t.N,A.at("+(o,o)")))
+s($,"bTD","aie",()=>A.T(["teacher_home",B.ahs,"manager_home",B.ahe,"halaqa",B.ai9,"recite",B.ahZ,"student_record",B.ai4,"attendance",B.ahB,"halaqa_analysis",B.ahq,"school_dashboard",B.ahc,"stats",B.aia,"exams",B.ahX,"examiner",B.ahO,"quiz",B.agQ,"notes",B.ahD,"grading",B.ahU,"breaks",B.ai7,"supervisors",B.ah2,"supporters",B.ahl,"supervisor_home",B.ahN,"supporter_home",B.ah6,"donate",B.ahQ,"recite_hifz",B.ai6,"recite_review",B.ah_,"recite_targeted",B.ahw,"quiz_question",B.ahm,"mistake_delete",B.agG,"activity",B.aho,"parent_link",B.agE,"exam_nominate",B.ah1,"exam_schedule",B.ahb,"exam_result",B.agU,"exam_run",B.ah0,"parent_message",B.agO,"visit_probe",B.agD,"settings_save",B.agT,"mistake_type_add",B.agN,"halaqa_add",B.ah9,"student_add",B.ahu,"student_edit",B.ahf,"student_archive",B.ah5,"transfer",B.aib,"teacher_invite",B.aha,"password_reset",B.ahW,"deputy_appoint",B.ahk,"branch_add",B.ahj,"branch_link",B.ahT,"note_send",B.agK,"visit",B.ai1,"print",B.agX,"drive_backup",B.ahV,"feedback",B.agY,"supervisor_invite",B.ahn,"supporter_invite",B.agL,"supporter_report",B.ahz,"language",B.ahP,"theme",B.ai8,"text_size",B.ahd],t.N,A.at("+(o,o)")))
 s($,"bSz","byd",()=>A.bf("[\u0621-\u064a\u0671-\u06d3\u06fa-\u06ff]",!0,!1))
 s($,"bT7","bmN",()=>A.bf("[ \xa0]",!0,!1))
 s($,"bTe","byF",()=>A.bf("^\u06dd[\u0660-\u0669]+$",!0,!1))
