@@ -129907,7 +129907,7 @@ $2(a,b){return B.d.b9(a.b,b.b)},
 $S:308}
 A.bdy.prototype={
 $1(a){var s=null,r=$.b===B.b,q=A.d(r?"Text and font source":"\u0645\u0635\u062f\u0631 \u0627\u0644\u0646\u0635 \u0648\u0627\u0644\u062e\u0637",s,s,s,s,s,s,s,s,s),p=r?u.x:u.aN,o=r?"Version":"\u0627\u0644\u0625\u0635\u062f\u0627\u0631"
-o=A.f0(A.d(p+"\n\n"+this.a+"\n\n"+o+": c94bdf0 \xb7 2026-12-10",s,s,s,s,s,B.Pi,s,s,s),s,B.r,s,s,B.a1)
+o=A.f0(A.d(p+"\n\n"+this.a+"\n\n"+o+": 3528971 \xb7 2026-12-10",s,s,s,s,s,B.Pi,s,s,s),s,B.r,s,s,B.a1)
 return A.bs(A.a([A.aN(A.d(r?"Close":"\u0625\u063a\u0644\u0627\u0642",s,s,s,s,s,s,s,s,s),s,s,s,new A.bdx(this.b),s,s)],t.p),o,q)},
 $S:5}
 A.bdx.prototype={
@@ -134426,7 +134426,7 @@ g=g?"Donate through the licensed official body":"\u0627\u0644\u062a\u0628\u0631\
 d.push(h.$4(B.qH,f,g,new A.aUc(k)))}d.push(B.bw)
 if(!k.a.c.ghm()){h=$.b===B.b
 g=A.d(h?"Delete the school and all its data":"\u062d\u0630\u0641 \u0627\u0644\u0645\u062f\u0631\u0633\u0629 \u0648\u0643\u0644 \u0628\u064a\u0627\u0646\u0627\u062a\u0647\u0627",j,j,j,j,j,B.amq,j,j,j)
-d.push(A.cB(A.by(!1,B.pL,j,j,!0,j,j,j,!0,j,B.T8,j,j,j,j,new A.aUd(k),!1,j,j,j,j,A.d(h?"For good, with the Manager's and Teachers' accounts":"\u0646\u0647\u0627\u0626\u064a\u064b\u0627\u060c \u0645\u0639 \u062d\u0633\u0627\u0628\u0627\u062a \u0627\u0644\u0645\u062f\u064a\u0631 \u0648\u0627\u0644\u0645\u0639\u0644\u0645\u064a\u0646",j,j,j,j,j,B.h6,j,j,j),j,g,j,j,j),j,j,j,j,j))}d.push(new A.a2(B.aZ,A.d(($.b===B.b?"Version":"\u0627\u0644\u0625\u0635\u062f\u0627\u0631")+" c94bdf0 \xb7 2026-12-10",j,j,j,j,j,B.tG,B.a6,j,j),j))
+d.push(A.cB(A.by(!1,B.pL,j,j,!0,j,j,j,!0,j,B.T8,j,j,j,j,new A.aUd(k),!1,j,j,j,j,A.d(h?"For good, with the Manager's and Teachers' accounts":"\u0646\u0647\u0627\u0626\u064a\u064b\u0627\u060c \u0645\u0639 \u062d\u0633\u0627\u0628\u0627\u062a \u0627\u0644\u0645\u062f\u064a\u0631 \u0648\u0627\u0644\u0645\u0639\u0644\u0645\u064a\u0646",j,j,j,j,j,B.h6,j,j,j),j,g,j,j,j),j,j,j,j,j))}d.push(new A.a2(B.aZ,A.d(($.b===B.b?"Version":"\u0627\u0644\u0625\u0635\u062f\u0627\u0631")+" 3528971 \xb7 2026-12-10",j,j,j,j,j,B.tG,B.a6,j,j),j))
 return A.cI(d,j,B.aZ,j,!1)},
 avf(a){var s,r,q,p,o,n=this,m=null,l=t.p,k=A.a([],l)
 if(a.go0().length!==0){s=$.b===B.b?"Dashboard":"\u0644\u0648\u062d\u0629 \u0627\u0644\u0645\u062f\u0631\u0633\u0629"
@@ -139435,7 +139435,7 @@ p.push(A.aN(A.d($.b===B.b?"Forgot your password?":"\u0646\u0633\u064a\u062a \u06
 p.push(B.ajp)
 p.push(new A.GT(r.a.c,q))
 p.push(B.bw)
-p.push(A.d(($.b===B.b?"Version":"\u0627\u0644\u0625\u0635\u062f\u0627\u0631")+" c94bdf0 \xb7 2026-12-10",q,q,q,q,q,B.tG,B.a6,q,q))
+p.push(A.d(($.b===B.b?"Version":"\u0627\u0644\u0625\u0635\u062f\u0627\u0631")+" 3528971 \xb7 2026-12-10",q,q,q,q,q,B.tG,B.a6,q,q))
 return A.cM(n,q,A.cI(p,q,B.d6,q,!1),q)}}
 A.aSP.prototype={
 $0(){return this.a.r=!0},
@@ -142901,7 +142901,7 @@ return A.dN(s,s,B.z,s,s,new A.dl(s,s,s,s,s,new A.qR(B.oG,B.ui,B.fb,A.a([r.hM(0),
 A.IE.prototype={
 D(a){var s,r,q,p,o,n=null
 if(this.c){s=$.b
-r=s===B.b?"By registering you accept the terms of use and the privacy policy, and the school undertakes to inform the students' parents and obtain their consent.":"\u0628\u0627\u0644\u062a\u0633\u062c\u064a\u0644 \u062a\u0648\u0627\u0641\u0642 \u0639\u0644\u0649 \u0634\u0631\u0648\u0637 \u0627\u0644\u0627\u0633\u062a\u062e\u062f\u0627\u0645 \u0648\u0633\u064a\u0627\u0633\u0629 \u0627\u0644\u062e\u0635\u0648\u0635\u064a\u0629\u060c \u0648\u062a\u062a\u0639\u0647\u0651\u062f \u0627\u0644\u0645\u062f\u0631\u0633\u0629 \u0628\u0625\u0628\u0644\u0627\u063a \u0623\u0648\u0644\u064a\u0627\u0621 \u0623\u0645\u0648\u0631 \u0627\u0644\u0637\u0644\u0627\u0628 \u0648\u0623\u062e\u0630 \u0645\u0648\u0627\u0641\u0642\u062a\u0647\u0645."
+r=s===B.b?"By registering you accept the terms of use and the privacy policy, and the school undertakes to inform the students, and the parents of those under 18.":"\u0628\u0627\u0644\u062a\u0633\u062c\u064a\u0644 \u062a\u0648\u0627\u0641\u0642 \u0639\u0644\u0649 \u0634\u0631\u0648\u0637 \u0627\u0644\u0627\u0633\u062a\u062e\u062f\u0627\u0645 \u0648\u0633\u064a\u0627\u0633\u0629 \u0627\u0644\u062e\u0635\u0648\u0635\u064a\u0629\u060c \u0648\u062a\u062a\u0639\u0647\u0651\u062f \u0627\u0644\u0645\u062f\u0631\u0633\u0629 \u0628\u0625\u0628\u0644\u0627\u063a \u0627\u0644\u0637\u0644\u0627\u0628\u060c \u0648\u0623\u0648\u0644\u064a\u0627\u0621 \u0623\u0645\u0648\u0631 \u0645\u0646 \u0647\u0645 \u062f\u0648\u0646 \u0661\u0668 \u0633\u0646\u0629."
 q=r
 r=s
 s=q}else{s=$.b
