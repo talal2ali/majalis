@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<script>
+  // www.mquran.app → mquran.app, as the other pages.
+  if (location.hostname === 'www.mquran.app') {
+    location.replace('https://mquran.app' + location.pathname + location.search + location.hash);
+  }
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مجالس القرآن · لإدارة حلقات التحفيظ</title>
+<meta name="description" content="منصة مجانية لإدارة حلقات تحفيظ القرآن: يسجّل المعلم خطأ الطالب على الكلمة نفسها في المصحف، ويقترح البرنامج ما يراجعه. تعمل بلا إنترنت ومن المتصفح.">
+<link rel="icon" href="favicon.png">
+<style>
+  @font-face { font-family: Hafs; src: url(assets/assets/fonts/KFGQPC-Hafs-V30.ttf); font-display: swap; }
+  :root {
+    --page: #fbf6ec; --card: #fffdf7; --line: #eadfc6; --ink: #1f4d45; --text: #2a2a2a;
+    --muted: #6f5f3b; --gold: #c8a24e; --soft: #eef4ef; --range: #cfe6c9;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --page: #0f1a18; --card: #16231f; --line: #2a3a35; --ink: #e9e1cc; --text: #e9e1cc;
+      --muted: #9fa89e; --gold: #d8ba6a; --soft: #1c3530; --range: #2b4a2f;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--page); color: var(--text);
+         font: 17px/1.8 "Noto Naskh Arabic", "Segoe UI", Tahoma, sans-serif; }
+  a { color: var(--ink); }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 0 18px; }
+  header.top { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 0; }
+  .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); font-weight: 700; font-size: 1.15em; }
+  .brand img { width: 42px; height: 42px; border-radius: 10px; }
+  .btn { display: inline-block; padding: 11px 22px; border-radius: 12px; text-decoration: none; font-weight: 700; }
+  .btn.main { background: var(--ink); color: var(--page); }
+  .btn.ghost { border: 1.5px solid var(--gold); color: var(--ink); }
+  .hero { padding: 30px 0 18px; display: grid; grid-template-columns: 1.1fr 1fr; gap: 28px; align-items: center; }
+  .hero h1 { color: var(--ink); font-size: 2em; line-height: 1.45; margin: 0 0 10px; }
+  .hero p.lead { font-size: 1.12em; margin: 0 0 14px; }
+  .free { display: inline-block; background: var(--soft); color: var(--ink); border: 1px solid var(--gold);
+          border-radius: 999px; padding: 4px 14px; font-weight: 700; margin-bottom: 16px; }
+  .actions { display: flex; flex-wrap: wrap; gap: 10px; }
+  .mushaf { background: var(--card); border: 1.2px solid var(--gold); border-radius: 14px; padding: 12px 16px 14px; }
+  .mushaf .title { text-align: center; font-family: Hafs; font-size: 24px; color: var(--ink);
+                   border: 1px solid var(--gold); border-radius: 8px; margin-bottom: 6px; }
+  .mushaf .text { font-family: Hafs; font-size: 25px; line-height: 2.15; text-align: justify; color: var(--text); }
+  .r { background: var(--range); }
+  .m1 { color: #d32f2f; background: rgba(211,47,47,.10); text-decoration: underline solid #d32f2f 2px; text-underline-offset: 6px; }
+  .m2 { color: #e65100; background: rgba(230,81,0,.10); text-decoration: underline dashed #e65100 2px; text-underline-offset: 6px; }
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: .82em; color: var(--muted); margin-top: 6px; }
+  .legend span::before { content: ""; display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-inline-end: 5px; vertical-align: -1px; }
+  .lg-r::before { background: var(--range); } .lg-1::before { background: #d32f2f; } .lg-2::before { background: #e65100; }
+  section { padding: 30px 0 8px; }
+  h2 { color: var(--ink); font-size: 1.45em; margin: 0 0 6px; }
+  h2 + p { color: var(--muted); margin-top: 0; }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 14px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px 16px 12px; }
+  .card h3 { margin: 0 0 4px; color: var(--ink); font-size: 1.05em; }
+  .card p { margin: 0; font-size: .95em; }
+  .card.star { border-color: var(--gold); border-width: 1.5px; }
+  .steps { counter-reset: s; display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 14px; }
+  .steps div { counter-increment: s; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 14px; }
+  .steps div::before { content: counter(s, arabic-indic); display: inline-grid; place-items: center; width: 30px; height: 30px;
+                       border-radius: 50%; background: var(--ink); color: var(--page); font-weight: 700; margin-bottom: 8px; }
+  .steps div { display: flex; flex-direction: column; align-items: flex-start; }
+  table { width: 100%; border-collapse: collapse; margin-top: 14px; background: var(--card); border-radius: 14px; overflow: hidden; font-size: .95em; }
+  th, td { border-bottom: 1px solid var(--line); padding: 10px 12px; text-align: center; }
+  th:first-child, td:first-child { text-align: right; }
+  thead th { background: var(--soft); color: var(--ink); }
+  th.us, td.us { background: var(--soft); font-weight: 700; color: var(--ink); }
+  .yes { color: #2e7d32; } .no { color: #9e9e9e; }
+  .price { text-align: center; background: var(--card); border: 1.5px solid var(--gold); border-radius: 18px; padding: 26px 18px; margin-top: 14px; }
+  .price .big { font-size: 2.2em; color: var(--ink); font-weight: 700; margin: 0; }
+  details { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; margin: 10px 0; }
+  summary { cursor: pointer; font-weight: 700; color: var(--ink); }
+  footer { border-top: 1px solid var(--line); margin-top: 40px; padding: 18px 0 40px; color: var(--muted); font-size: .92em; }
+  footer a { margin-inline-end: 14px; }
+  @media (max-width: 760px) {
+    .hero { grid-template-columns: 1fr; padding-top: 10px; }
+    .hero h1 { font-size: 1.6em; }
+    .grid { grid-template-columns: 1fr; }
+    .steps { grid-template-columns: 1fr 1fr; }
+    th, td { padding: 8px 6px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <a class="brand" href="./"><img src="icons/Icon-192.png" alt="">مجالس القرآن</a>
+  <a class="btn main" href="./">افتح التطبيق</a>
+</header>
+
+<div class="hero">
+  <div>
+    <h1>سجّل خطأ الطالب على الكلمة نفسها في المصحف، ودع البرنامج يقترح ما يراجعه</h1>
+    <p class="lead">منصة لإدارة حلقات تحفيظ القرآن الكريم: التسميع والمراجعة والحضور والاختبارات وتقارير أولياء الأمور، للمعلم والمدير والمشرف.</p>
+    <div class="free">مجاني بالكامل · بلا حدّ لعدد الطلاب أو الحلقات أو المعلمين</div>
+    <div class="actions">
+      <a class="btn main" href="./">ابدأ الآن مجانًا</a>
+      <a class="btn ghost" href="https://youtu.be/6eRh2S3AXUU" target="_blank" rel="noopener">شرح التطبيق بالفيديو</a>
+    </div>
+  </div>
+  <div>
+    <div class="mushaf" aria-label="مثال من شاشة التسميع">
+<!-- SAMPLE:BEGIN (tool/about_sample.py writes this from the V30 text; do not edit by hand) -->
+<div class="title">سُورَةُ النَّبَإِ</div>
+<div class="text"><span class="r">عَمَّ يَتَسَآءَلُونَ ۝١ </span><span class="r">عَنِ <span class="m1">ٱلنَّبَإِ</span> ٱلۡعَظِيمِ ۝٢ </span><span class="r">ٱلَّذِي هُمۡ فِيهِ مُخۡتَلِفُونَ ۝٣ </span><span class="r">كَلَّا <span class="m2">سَيَعۡلَمُونَ</span> ۝٤ </span><span class="r">ثُمَّ كَلَّا سَيَعۡلَمُونَ ۝٥ </span>أَلَمۡ نَجۡعَلِ ٱلۡأَرۡضَ مِهَٰدࣰا ۝٦ وَٱلۡجِبَالَ أَوۡتَادࣰا ۝٧ وَخَلَقۡنَٰكُمۡ أَزۡوَٰجࣰا ۝٨</div>
+<!-- SAMPLE:END -->
+    </div>
+    <div class="legend"><span class="lg-r">مقطع التسميع</span><span class="lg-1">نسيان</span><span class="lg-2">تردد</span></div>
+  </div>
+</div>
+
+<section>
+  <h2>ما الذي يميّز مجالس القرآن؟</h2>
+  <p>صُمّم لما يحدث في الحلقة فعلًا: الطالب يقرأ، والمعلم يتابع في المصحف.</p>
+  <div class="grid">
+    <div class="card star"><h3>الخطأ على الكلمة نفسها</h3><p>يضغط المعلم الكلمة التي أخطأ فيها الطالب في المصحف، ويختار نوع الخطأ: نسيان أو تردد أو تبديل أو تجويد. فيبقى موضع كل خطأ محفوظًا.</p></div>
+    <div class="card star"><h3>مراجعة ذكية</h3><p>من مواضع الأخطاء السابقة يقترح البرنامج على المعلم الصفحات التي يحتاج الطالب أن يراجعها، وما لم يُسمَّع منذ مدة.</p></div>
+    <div class="card star"><h3>المصحف كما في المطبوع</h3><p>نص المصحف وخطّه من إصدار رسمي معتمد، لا يُعدَّل، وبالأسطر الخمسة عشر كالمصحف المطبوع.</p></div>
+    <div class="card"><h3>تقدير بقواعد المدرسة</h3><p>تضع المدرسة حدّ الأخطاء لكل صفحة، فيظهر التقدير بالكلمات: ممتاز، جيد جدًا… ويعيد الطالب إذا تجاوز الحد.</p></div>
+    <div class="card"><h3>اختبارات وزيارات</h3><p>اختبارات تُسجَّل على المصحف، وزيارات للمشرف يقيّم فيها الطلاب، واختبارات قصيرة يعدّها المعلم.</p></div>
+    <div class="card"><h3>الحضور في ثوانٍ</h3><p>حاضر، غائب، متأخر، مستأذن. ومن سمّع يُسجَّل حاضرًا تلقائيًا.</p></div>
+    <div class="card"><h3>ولي الأمر في الصورة</h3><p>رابط خاص يتابع منه ولي الأمر ابنه، ورسالة واتساب جاهزة بما حفظ وأخطائه وما يراجعه.</p></div>
+    <div class="card"><h3>بلا إنترنت ودون تحميل</h3><p>يعمل من المتصفح مباشرة، وعلى أندرويد. ويكمل المعلم التسميع بلا إنترنت، فيُرسَل كل شيء حين يعود الاتصال.</p></div>
+    <div class="card"><h3>لكل دور صلاحياته</h3><p>المدير ونائبه، ومشرف الحلقات، والمعلم. وللمدارس ذات الفروع: كل فرع مدرسة، والمدير يتنقل بينها.</p></div>
+    <div class="card"><h3>تقارير وتحليل</h3><p>تقرير لكل طالب ولكل حلقة، وتحليل لأكثر الأخطاء وأين تقع، يطبع أو يُرسل.</p></div>
+    <div class="card"><h3>بياناتك في أمان</h3><p>كل مدرسة لا يرى بياناتها غيرها، ولكل مستخدم صلاحياته، ونسخة احتياطية في حساب المدرسة السحابي.</p></div>
+    <div class="card"><h3>عربي وإنجليزي</h3><p>واجهة عربية كاملة، ونسخة إنجليزية، ووضع ليلي، وحجم خط يناسب الجميع.</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>كيف تبدأ؟</h2>
+  <div class="steps">
+    <div><strong>سجّل مدرستك</strong><br>باسمها ومدينتها وحيّها.</div>
+    <div><strong>أضف الحلقات</strong><br>وادعُ المعلمين برابط.</div>
+    <div><strong>أضف الطلاب</strong><br>واحدًا واحدًا أو قائمة دفعة واحدة.</div>
+    <div><strong>ابدأ التسميع</strong><br>من المصحف، والباقي يتابعه البرنامج.</div>
+  </div>
+</section>
+
+<section>
+  <h2>مقارنة سريعة</h2>
+  <p>كيف تُتابَع الحلقة اليوم، وكيف تُتابَع بمجالس القرآن.</p>
+  <table>
+    <thead><tr><th></th><th>الدفتر الورقي</th><th>إكسل وواتساب</th><th class="us">مجالس القرآن</th></tr></thead>
+    <tbody>
+      <tr><td>موضع كل خطأ في المصحف</td><td class="no">✗</td><td class="no">✗</td><td class="us yes">✓</td></tr>
+      <tr><td>اقتراح ما يراجعه الطالب</td><td class="no">✗</td><td class="no">✗</td><td class="us yes">✓</td></tr>
+      <tr><td>التقدير يُحسب تلقائيًا</td><td class="no">✗</td><td>يدويًا</td><td class="us yes">✓</td></tr>
+      <tr><td>المدير يرى كل الحلقات أولًا بأول</td><td class="no">✗</td><td>بعد التجميع</td><td class="us yes">✓</td></tr>
+      <tr><td>تقرير ولي الأمر</td><td>يُكتب بخط اليد</td><td>يُكتب يدويًا</td><td class="us yes">جاهز</td></tr>
+      <tr><td>يعمل بلا إنترنت</td><td class="yes">✓</td><td>جزئيًا</td><td class="us yes">✓</td></tr>
+      <tr><td>لا يضيع إذا ضاع الدفتر أو الجوال</td><td class="no">✗</td><td>جزئيًا</td><td class="us yes">✓</td></tr>
+      <tr><td>التكلفة</td><td>دفاتر</td><td>وقت المعلم</td><td class="us">مجاني</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>السعر</h2>
+  <div class="price">
+    <p class="big">مجاني بالكامل</p>
+    <p>بلا حدّ لعدد الطلاب أو الحلقات أو المعلمين، وبلا إعلانات.</p>
+    <a class="btn main" href="./">سجّل مدرستك</a>
+  </div>
+</section>
+
+<section>
+  <h2>أسئلة شائعة</h2>
+  <details><summary>هل أحتاج إلى تحميل تطبيق؟</summary><p>لا. يعمل من المتصفح على الجوال أو الحاسب، ويمكن إضافته إلى الشاشة الرئيسية. ويوجد تطبيق لأندرويد أيضًا.</p></details>
+  <details><summary>هل يعمل بلا إنترنت؟</summary><p>نعم. يسجّل المعلم التسميع والحضور بلا إنترنت، وتُرسل البيانات حين يعود الاتصال. ويحتاج الدخول أول مرة إلى الإنترنت.</p></details>
+  <details><summary>من يرى بيانات الطلاب؟</summary><p>مدرستك فقط، وكلٌّ بحسب صلاحيته: المعلم يرى حلقته، والمدير يرى مدرسته، ووليّ الأمر يرى ابنه من رابطه الخاص. التفاصيل في <a href="privacy.html">سياسة الخصوصية</a>.</p></details>
+  <details><summary>هل يصلح لجمعية لها عدة مدارس أو فروع؟</summary><p>نعم. كل فرع مدرسة مستقلة، والمدير يتنقل بينها، ويمكنه تعيين نائب ومشرفين.</p></details>
+  <details><summary>هل نص المصحف موثوق؟</summary><p>نص المصحف وخطّه مأخوذان كما هما من إصدار رسمي معتمد، ولا يُكتب منهما شيء ولا يُعدَّل.</p></details>
+  <details><summary>هل هو مجاني فعلًا؟</summary><p>نعم، مجاني بالكامل، بلا حدّ لعدد الطلاب أو الحلقات أو المعلمين.</p></details>
+</section>
+
+<footer>
+  <div><a href="./">فتح التطبيق</a><a href="privacy.html">سياسة الخصوصية</a><a href="terms.html">شروط الاستخدام</a><a href="mailto:majalisquran0@gmail.com">تواصل معنا</a></div>
+  <p>مجالس القرآن · لإدارة حلقات التحفيظ</p>
+</footer>
+
+</div>
+</body>
+</html>
