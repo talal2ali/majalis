@@ -38,7 +38,11 @@
 
   <!-- Edge draws its own show-password eye over the app's password
        fields (the field is the app's, the eye the browser's). -->
-  <style>input::-ms-reveal, input::-ms-clear { display: none !important; }</style>
+  <style>input::-ms-reveal, input::-ms-clear { display: none !important; }
+  /* The page is dir="rtl", so the hidden accessibility boxes, which Flutter
+     places only by transform, started from the right edge and covered the
+     wrong things (the page bar over the Mushaf words). Pin them to the left. */
+  flt-semantics-host, flt-semantics { left: 0; top: 0; }</style>
   <title>مجالس القرآن — لإدارة حلقات التحفيظ</title>
   <link rel="manifest" href="manifest.json">
 </head>
