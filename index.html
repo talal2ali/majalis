@@ -45,8 +45,504 @@
   flt-semantics-host, flt-semantics { left: 0; top: 0; }</style>
   <title>مجالس القرآن — لإدارة حلقات التحفيظ</title>
   <link rel="manifest" href="manifest.json">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- The first page (Talal, 2026-12-16): drawn by the browser itself, at
+       once, while the app downloads behind it. The same look as StartScreen
+       and LoginScreen (lib/screens/start_screens.dart) and the colours of
+       lib/ui/palette.dart: change them together. -->
+  <style>
+  @font-face { font-family: Amiri; font-weight: 700; font-display: swap; src: url(assets/assets/fonts/Amiri-Bold.ttf); }
+  @font-face { font-family: NotoSansArabic; font-weight: 400; font-display: swap; src: url(assets/assets/fonts/NotoSansArabic-Regular.ttf); }
+  @font-face { font-family: NotoSansArabic; font-weight: 700; font-display: swap; src: url(assets/assets/fonts/NotoSansArabic-Bold.ttf); }
+  #fast { --page: #FBF6EC; --around: #EFE6D3; --card: #FFFDF7; --line: #EADFC6; --ink: #1F4D45; --text: #24332F;
+    --muted: #6F5F3B; --gold: #C8A24E; --outline: #A08A5C; --soft: #EEF4EF; --softInk: #1F4D45; --on: #FBF6EC; --main: #1F4D45; --bad: #C62828; }
+  #fast.dark { --page: #0F1A18; --around: #0A1311; --card: #16231F; --line: #2A3A35; --ink: #E9E1CC; --text: #E9E1CC;
+    --muted: #9FA89E; --gold: #D8BA6A; --outline: #3C4F49; --soft: #1C3530; --softInk: #9FD3C0; --on: #0F1A18; --main: #8CCBB4; --bad: #EF9A9A; }
+  #fast[hidden], #fast [hidden] { display: none !important; }
+  #fast { position: fixed; inset: 0; z-index: 1000; overflow: auto; background: var(--around); color: var(--text);
+    font: 16px/1.6 NotoSansArabic, Roboto, system-ui, sans-serif; touch-action: auto; -webkit-user-select: text; user-select: text;
+    -webkit-text-size-adjust: 100%; transition: opacity .15s; }
+  #fast.gone { opacity: 0; pointer-events: none; }
+  #fast * { box-sizing: border-box; }
+  #fast .col { max-width: 860px; min-height: 100%; margin: 0 auto; background: var(--page); }
+  #fast button, #fast input { font: inherit; color: inherit; }
+  #fast button { cursor: pointer; }
+  #fast :focus-visible { outline: 2px solid var(--main); outline-offset: 2px; }
+  #fast svg { width: 24px; height: 24px; fill: currentColor; flex: none; }
+  #fast .bar { height: 64px; display: flex; align-items: center; justify-content: flex-end; color: var(--ink); padding: 0 4px; position: relative; }
+  #fast .ic { width: 48px; height: 48px; border: 0; background: none; border-radius: 50%; display: grid; place-items: center; font-weight: 700; color: var(--ink); }
+  #fast .menu { position: absolute; top: 56px; inset-inline-end: 8px; background: var(--card); border: 1px solid var(--line); border-radius: 16px;
+    padding: 8px 0; z-index: 2; min-width: 220px; box-shadow: 0 4px 14px rgba(0,0,0,.14); }
+  #fast .menu button { display: block; width: 100%; border: 0; background: none; text-align: start; padding: 12px 16px; color: var(--text); }
+  #fast .menu button:hover, #fast .hit:hover { background: var(--soft); }
+  #fast main { padding: 16px; }
+  #fast .brand { text-align: center; padding: 4px 0 28px; }
+  #fast .brand img, #splash img { width: 84px; height: 84px; }
+  #fast h1 { font: 700 42px/1.3 Amiri, serif; color: var(--ink); margin: 6px 0 0; }
+  #fast h2 { font: 700 24px/1.5 Amiri, serif; color: var(--ink); margin: 0 0 12px; text-align: center; }
+  #fast .sub { font-size: 15px; color: var(--muted); margin: 0; }
+  #fast .rule { height: 1px; margin: 14px 70px 0; background: linear-gradient(90deg, transparent, var(--gold), transparent); }
+  #fast .field { display: flex; align-items: center; gap: 10px; background: var(--card); border: 1px solid var(--outline); border-radius: 14px; padding: 0 14px; min-height: 58px; color: var(--muted); }
+  #fast .field:focus-within { border-color: var(--main); box-shadow: 0 0 0 1px var(--main); }
+  #fast .field input { flex: 1; min-width: 0; border: 0; outline: 0; background: none; font-size: 18px; color: var(--text); padding: 14px 0; }
+  #fast .field input::placeholder { color: var(--muted); opacity: .9; }
+  #fast label { display: block; font-size: 15px; color: var(--muted); margin: 12px 4px 4px; }
+  #fast .hit { display: flex; align-items: center; gap: 14px; width: 100%; text-align: start; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px; margin: 10px 0 0; color: var(--ink); }
+  #fast .hit span { flex: 1; min-width: 0; }
+  #fast .hit b { display: block; font-size: 18px; font-weight: 400; color: var(--text); overflow-wrap: anywhere; }
+  #fast .hit small { font-size: 14px; color: var(--muted); }
+  #fast .note { padding: 12px; color: var(--muted); margin: 0; }
+  #fast .bad { color: var(--bad); padding: 12px 0 0; margin: 0; }
+  #fast .wide { width: 100%; min-height: 56px; border-radius: 14px; font-size: 18px; display: flex; align-items: center; justify-content: center; gap: 10px; }
+  #fast .outl { border: 1px solid var(--outline); background: none; color: var(--main); }
+  #fast .fill { border: 0; background: var(--main); color: var(--on); font-size: 20px; margin-top: 24px; }
+  #fast .fill:disabled, #fast .outl:disabled { opacity: .55; cursor: default; }
+  #fast .link { display: table; margin: 8px auto 0; border: 0; background: none; color: var(--main); font-size: 15px; padding: 10px 12px; text-decoration: none; }
+  #fast .video { position: relative; display: flex; width: max-content; max-width: 100%; margin: 40px auto 0; align-items: center; gap: 8px; padding: 10px 18px; border-radius: 30px;
+    background: var(--soft); color: var(--softInk); font-weight: 700; text-decoration: none; box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--gold) 55%, transparent); }
+  /* The line that runs round the video button in a device's first days
+     (lib/ui/guide_video.dart). */
+  #fast .video .run { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; pointer-events: none; overflow: visible; }
+  #fast .run rect { x: 1.5px; y: 1.5px; width: calc(100% - 3px); height: calc(100% - 3px); rx: 22px; stroke: #A0602F; stroke-width: 3.5; stroke-linecap: round;
+    stroke-dasharray: 22 200; stroke-dashoffset: 24; opacity: 0; filter: drop-shadow(0 0 4px var(--gold)); animation: fastline 7s linear infinite; }
+  @keyframes fastline { 0% { stroke-dashoffset: 22; opacity: 0; } 4% { opacity: 1; } 33% { opacity: 1; } 37% { stroke-dashoffset: -100; opacity: 0; } 100% { stroke-dashoffset: -100; opacity: 0; } }
+  #fast .hadith { margin-top: 28px; background: var(--card); border: 1px solid color-mix(in srgb, var(--gold) 60%, transparent); border-radius: 16px; padding: 6px 14px 12px; }
+  #fast .hadith p { margin: 0 0 4px; color: var(--muted); font-size: 13.5px; }
+  #fast .hadith .words { font-size: 17px; line-height: 1.9; color: var(--ink); }
+  #fast .hadith .head { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; color: var(--muted); }
+  #fast .hadith .head span { flex: 1; }
+  #fast .hadith .ic { width: 40px; height: 40px; margin-inline-end: -10px; color: var(--muted); }
+  #fast .hadith .ic svg { width: 18px; height: 18px; }
+  #fast .star { width: 14px; height: 14px; position: relative; }
+  #fast .star::before, #fast .star::after { content: ''; position: absolute; inset: 2px; border: 1.3px solid var(--gold); }
+  #fast .star::after { transform: rotate(45deg); }
+  #fast .top { height: 64px; display: flex; align-items: center; gap: 4px; color: var(--ink); border-bottom: 1px solid color-mix(in srgb, var(--gold) 45%, transparent); padding: 0 4px; }
+  #fast .top b { font: 700 20px/1.4 Amiri, serif; flex: 1; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  #fast[dir=rtl] .flip { transform: scaleX(-1); }
+  #fast .load { margin-top: 18px; text-align: center; color: var(--muted); font-size: 15px; }
+  #fast .track { height: 6px; border-radius: 3px; background: var(--line); overflow: hidden; margin: 8px auto 0; max-width: 320px; }
+  #fast .track i { display: block; height: 100%; width: 4%; border-radius: 3px; background: var(--gold); transition: width .4s; }
+  #fast .busy { height: 4px; margin: 8px 0 0; border-radius: 2px; overflow: hidden; background: var(--line); }
+  #fast .busy i { display: block; height: 100%; width: 35%; background: var(--main); animation: fastrun 1.2s linear infinite; }
+  @keyframes fastrun { from { margin-inline-start: -35%; } to { margin-inline-start: 100%; } }
+  #splash { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 24px; }
+  #splash .load { width: 100%; }
+  @media (prefers-reduced-motion: reduce) { #fast, #fast * { animation-duration: 0s !important; transition: none !important; } }
+  </style>
 </head>
 <body>
+  <div id="fast" dir="rtl" hidden>
+    <div class="col">
+      <div id="splash" hidden>
+        <img src="icons/Icon-192.png" alt="">
+        <h1 data-t="name"></h1>
+        <div class="load" role="status"><span data-t="loading"></span><div class="track"><i></i></div></div>
+      </div>
+      <div id="find" hidden>
+        <div class="bar">
+          <button class="ic" id="fSize" type="button" data-l="size"><svg viewBox="0 0 24 24"><path d="M9 4v3h5v12h3V7h5V4H9zm-6 8h3v7h3v-7h3V9H3v3z"/></svg></button>
+          <button class="ic" id="fLang" type="button"></button>
+          <button class="ic" id="fTheme" type="button" data-l="dark"></button>
+          <button class="ic" id="fMenu" type="button" data-l="menu" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M12 8c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm0 2c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm0 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"/></svg></button>
+          <div class="menu" id="fItems" hidden>
+            <button type="button" data-do="textSize" data-t="size"></button>
+            <button type="button" data-do="invite" data-t="invite"></button>
+            <button type="button" data-do="demo" data-t="demo"></button>
+            <button type="button" id="fPrivacy" data-t="privacy"></button>
+          </div>
+        </div>
+        <main>
+          <div class="brand">
+            <img src="icons/Icon-192.png" alt="">
+            <h1 data-t="name"></h1>
+            <p class="sub" data-t="what"></p>
+            <div class="rule"></div>
+          </div>
+          <h2 data-t="find"></h2>
+          <div class="field">
+            <svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+            <input id="fQ" type="search" autocomplete="off" data-p="school" data-l="school">
+          </div>
+          <div class="busy" id="fBusy" hidden><i></i></div>
+          <div id="fHits" aria-live="polite"></div>
+          <div class="rule" style="margin: 36px 70px 24px"></div>
+          <h2 data-t="orNew"></h2>
+          <button class="wide outl" type="button" data-do="register"><svg viewBox="0 0 24 24"><path d="M15 17h2v-3h1v-2l-1-5H2l-1 5v2h1v6h9v-6h4v3zm-6 1H4v-4h5v4zM2 4h15v2H2zM20 18v-3h-2v3h-3v2h3v3h2v-3h3v-2h-3z"/></svg><span data-t="start"></span></button>
+          <div class="load" id="fLoad" role="status" hidden><span data-t="opening"></span><div class="track"><i></i></div></div>
+          <a class="video" href="https://youtu.be/6eRh2S3AXUU" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5v-9l6 4.5-6 4.5z"/></svg><span data-t="video"></span><svg class="run" id="fRun" hidden aria-hidden="true"><rect pathLength="100"/></svg></a>
+          <a class="link" href="about.html" target="_blank" rel="noopener" data-t="about"></a>
+          <button class="link" type="button" id="fDonate" data-do="donate" data-t="donate" hidden></button>
+        </main>
+      </div>
+      <form id="signin" autocomplete="on" hidden>
+        <div class="top">
+          <button class="ic" id="fBack" type="button" data-l="back"><svg class="flip" viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg></button>
+          <b id="fSchool"></b>
+        </div>
+        <main>
+          <p class="sub" id="fPlace"></p>
+          <label for="fUser" data-t="user"></label>
+          <div class="field"><input id="fUser" name="username" dir="ltr" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false"></div>
+          <label for="fPass" data-t="pass"></label>
+          <div class="field"><input id="fPass" name="password" type="password" dir="ltr" autocomplete="current-password"></div>
+          <p class="bad" id="fErr" role="alert" hidden></p>
+          <button class="wide fill" id="fGo" type="submit" data-t="enter"></button>
+          <div class="load" id="fWait" role="status" hidden><span></span><div class="track"><i></i></div></div>
+          <button class="link" type="button" id="fForgot" data-t="forgot"></button>
+          <div class="hadith" id="fHadith" hidden>
+            <div class="head"><i class="star"></i><span data-t="virtue"></span><button class="ic" type="button" id="fHide" data-l="hide"><svg viewBox="0 0 24 24"><path d="M19 6.410 17.590 5 12 10.590 6.410 5 5 6.410 10.590 12 5 17.590 6.410 19 12 13.410 17.590 19 19 17.590 13.410 12z"/></svg></button></div>
+            <div dir="rtl" lang="ar"><p></p><p class="words"></p><p></p></div>
+          </div>
+        </main>
+      </form>
+    </div>
+  </div>
+  <script>
+    // The first page's work: search, the sign-in form, and handing what was
+    // typed to the app when it is ready (lib/start_page_web.dart). The app
+    // does the signing in itself; nothing typed here is kept or sent from
+    // here, except the search and the username draft the app also keeps.
+    // Anyone with a sign-in, an invitation link or the demo open sees only
+    // the logo until the app's own page is drawn.
+    var majalisStart = (function () {
+      // As lib/backend/config.dart (test/start_page_test.dart compares).
+      var URL_ = 'https://ygbuxxedgphzkzawzmoo.supabase.co';
+      var KEY = 'sb_publishable_Cl6VrTBe2DgKTmxfSIWlnQ_ddOYc3ky';
+      var T = {
+        ar: { name: 'مجالس القرآن', what: 'لإدارة حلقات التحفيظ', find: 'ابحث عن مدرستك', school: 'اسم المدرسة أو رقمها',
+          orNew: 'أو سجّل مدرسة جديدة', start: 'ابدأ التسجيل', video: 'شرح التطبيق بالفيديو', about: 'تعرّف على مجالس القرآن',
+          donate: 'ادعم المشروع', size: 'حجم الخط', dark: 'الوضع الليلي', menu: 'خيارات', invite: 'لديّ رابط دعوة (للمعلم)',
+          demo: 'وضع التجربة', privacy: 'سياسة الخصوصية', user: 'اسم المستخدم', pass: 'كلمة المرور', enter: 'دخول',
+          forgot: 'نسيت كلمة المرور؟', back: 'رجوع', loading: 'جارٍ التحميل…', opening: 'جارٍ تحميل التطبيق…',
+          entering: 'جارٍ الدخول…', offline: 'لا يوجد اتصال بالإنترنت', few: 'اكتب ٣ أحرف على الأقل من اسم المدرسة، أو رقمها',
+          none: 'لا توجد مدرسة معتمدة بهذا الاسم أو الرقم', code: 'رقم المدرسة', both: 'اكتب اسم المستخدم وكلمة المرور',
+          virtue: 'من فضل القرآن والتعليم', hide: 'إخفاء',
+          broken: 'تعذّر تحميل التطبيق. تحقق من الاتصال ثم أعد المحاولة.', again: 'أعد المحاولة',
+          district: function (d, c) { return 'حي ' + d + ' · ' + c; } },
+        en: { name: 'Majalis al-Quran', what: 'Quran halaqa management', find: 'Find your school', school: 'School name or code',
+          orNew: 'Or register a new school', start: 'Start registering', video: 'Video guide to the app', about: 'About Majalis al-Quran',
+          donate: 'Support the project', size: 'Text size', dark: 'Dark mode', menu: 'Options', invite: 'I have an invitation link (Teacher)',
+          demo: 'Demo mode', privacy: 'Privacy policy', user: 'Username', pass: 'Password', enter: 'Sign in',
+          forgot: 'Forgot your password?', back: 'Back', loading: 'Loading…', opening: 'Loading the app…',
+          entering: 'Signing in…', offline: 'No internet connection', few: 'Type at least 3 letters of the school name, or its code',
+          none: 'No approved school with this name or code', code: 'School code', both: 'Type the username and the password',
+          virtue: 'On the Quran and teaching', hide: 'Hide',
+          broken: 'The app could not load. Check the connection and try again.', again: 'Try again',
+          district: function (d, c) { return d + ' district · ' + c; } }
+      };
+      var $ = function (id) { return document.getElementById(id); };
+      var root = $('fast');
+      // The app's own settings on this device (shared_preferences).
+      function pref(k) { try { return JSON.parse(localStorage.getItem('flutter.' + k)); } catch (e) { return null; } }
+      function keep(k, v) { try { localStorage.setItem('flutter.' + k, JSON.stringify(v)); } catch (e) {} }
+      function signedIn() {
+        try { return Object.keys(localStorage).some(function (k) { return /^(flutter\.)?sb-.*-auth-token$/.test(k); }); }
+        catch (e) { return false; }
+      }
+      var lang = pref('riwaq_lang') === 'en' ? 'en' : 'ar';
+      var shown = false, light = false, gone = false;
+      var app = null;      // the app's handler, once it is ready
+      var pending = null;  // what the person asked for meanwhile
+      var working = false; // the app is signing in
+      var school = null, turn = 0, timer = 0;
+
+      function t(k) { return T[lang][k]; }
+      function isDark() {
+        var m = pref('riwaq_theme');
+        return m === 'dark' || (m !== 'light' && window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches);
+      }
+      var SUN = '<svg viewBox="0 0 24 24" style="fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6L19 19M19 5l-1.4 1.4M6.4 17.6L5 19"/></svg>';
+      var MOON = '<svg viewBox="0 0 24 24"><path d="M9.37 5.51C9.19 6.15 9.1 6.82 9.1 7.5c0 4.08 3.32 7.4 7.4 7.4.68 0 1.35-.09 1.99-.27C17.45 17.19 14.93 19 12 19c-3.86 0-7-3.14-7-7 0-2.93 1.81-5.45 4.37-6.49zM12 3c-4.97 0-9 4.03-9 9s4.03 9 9 9 9-4.03 9-9c0-.46-.04-.92-.1-1.36-.98 1.37-2.58 2.26-4.4 2.26-2.98 0-5.4-2.42-5.4-5.4 0-1.81.89-3.42 2.26-4.4C12.92 3.04 12.46 3 12 3z"/></svg>';
+      function paint() {
+        root.dir = lang === 'en' ? 'ltr' : 'rtl';
+        root.lang = lang;
+        root.classList.toggle('dark', !!isDark());
+        root.style.zoom = pref('text_scale') || 1;
+        root.querySelectorAll('[data-t]').forEach(function (e) { e.textContent = t(e.dataset.t); });
+        root.querySelectorAll('[data-l]').forEach(function (e) { e.setAttribute('aria-label', t(e.dataset.l)); });
+        root.querySelectorAll('[data-p]').forEach(function (e) { e.placeholder = t(e.dataset.p); });
+        $('fLang').textContent = lang === 'en' ? 'ع' : 'EN';
+        $('fLang').setAttribute('aria-label', lang === 'en' ? 'العربية' : 'English');
+        $('fTheme').innerHTML = isDark() ? SUN : MOON;
+        $('fDonate').hidden = !pref('majalis_donate_url');
+        if (school) place();
+      }
+      function view(id) {
+        ['splash', 'find', 'signin'].forEach(function (v) { $(v).hidden = v !== id; });
+        root.scrollTop = 0;
+      }
+
+      // ---- how far the download is ----
+      // The drawing engine is about half of it and its bytes are counted as
+      // they come; the program and the fonts count when they are in.
+      var watching = false;
+      var got = { engine: 0, main: 0, fonts: 0 }, seenFonts = 0;
+      function progress() {
+        var p = Math.round(4 + 50 * got.engine + 32 * got.main + 12 * got.fonts);
+        root.querySelectorAll('.track i').forEach(function (e) { e.style.width = p + '%'; });
+      }
+      function finished(url) {
+        if (/canvaskit\.wasm/.test(url)) got.engine = 1;
+        else if (/main\.dart\.js/.test(url)) got.main = 1;
+        else if (/\.(ttf|otf)$/.test(url)) got.fonts = Math.min(1, ++seenFonts / 5);
+        progress();
+      }
+      function watch() {
+        if (watching) return;
+        watching = true;
+        try {
+          new PerformanceObserver(function (l) { l.getEntries().forEach(function (e) { finished(e.name); }); })
+            .observe({ type: 'resource', buffered: true });
+        } catch (e) {}
+        // Only at the first visit: later the engine comes from the device,
+        // and the browser keeps it ready-made only if left untouched.
+        if (!('serviceWorker' in navigator) || navigator.serviceWorker.controller || !window.TransformStream) return;
+        var fetch_ = window.fetch;
+        window.fetch = function (input, init) {
+          var url = typeof input === 'string' ? input : (input && input.url) || String(input);
+          var answer = fetch_.apply(this, arguments);
+          if (!/canvaskit\.wasm$/.test(url)) return answer;
+          window.fetch = fetch_;
+          return answer.then(function (res) {
+            if (!res.ok || !res.body) return res;
+            var whole = /chromium/.test(url) ? 5.8e6 : 7.3e6, n = 0;
+            return new Response(res.body.pipeThrough(new TransformStream({
+              transform: function (part, out) {
+                n += part.byteLength;
+                got.engine = Math.min(0.97, n / whole);
+                progress();
+                out.enqueue(part);
+              }
+            })), { status: res.status, headers: { 'Content-Type': 'application/wasm' } });
+          });
+        };
+      }
+      var dead = false; // a file of the app did not arrive
+      function broken() {
+        if (gone || app || dead) return;
+        dead = true;
+        root.querySelectorAll('.load').forEach(function (e) {
+          e.textContent = t('broken') + ' ';
+          var b = document.createElement('button');
+          b.type = 'button'; b.className = 'link'; b.textContent = t('again');
+          b.onclick = function () { location.reload(); };
+          e.appendChild(b);
+          e.hidden = false;
+        });
+      }
+      window.addEventListener('error', function (e) {
+        if (e.target && e.target.tagName === 'SCRIPT' && /flutter_bootstrap|main\.dart|canvaskit/.test(e.target.src)) broken();
+      }, true);
+
+      // ---- asking the app ----
+      function ask(what) {
+        if (app) { app(JSON.stringify(what)); return; }
+        pending = what;
+      }
+      function open_(what) {
+        ask({ do: what });
+        if (!app) { $('fLoad').hidden = false; $('fLoad').scrollIntoView({ block: 'nearest' }); }
+      }
+
+      // ---- search ----
+      function bare(d) { return (d || '').trim().replace(/^حي\s+/, '').trim(); }
+      function where(s) {
+        var d = bare(s.district);
+        return (d ? t('district')(d, s.city || '') : s.city || '') + ' · ' + t('code') + ' ' + s.code;
+      }
+      function say(text, bad) {
+        var p = document.createElement('p');
+        p.className = bad ? 'note bad' : 'note';
+        p.textContent = text;
+        $('fHits').replaceChildren(p);
+      }
+      function search() {
+        var q = $('fQ').value.trim(), mine = ++turn;
+        if (!q) { $('fHits').replaceChildren(); $('fBusy').hidden = true; return; }
+        $('fBusy').hidden = false;
+        fetch(URL_ + '/rest/v1/rpc/search_schools', {
+          method: 'POST',
+          headers: { apikey: KEY, 'Content-Type': 'application/json' },
+          body: JSON.stringify({ q: q })
+        }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (rows) {
+          if (mine !== turn) return;
+          $('fBusy').hidden = true;
+          if (!rows.length) { say(t(q.length < 3 ? 'few' : 'none')); return; }
+          $('fHits').replaceChildren.apply($('fHits'), rows.map(function (s) {
+            var b = document.createElement('button');
+            b.type = 'button'; b.className = 'hit';
+            b.innerHTML = '<svg viewBox="0 0 24 24"><path d="M3 21V11h2v10zM19 21V11h2v10zM6.500 21v-8C6.500 9.500 10 8.500 12 5c2 3.500 5.500 4.500 5.500 8v8h-4v-3a1.500 1.500 0 0 0-3 0v3zM4 7l1 3H3zM20 7l1 3h-2z"/></svg>' +
+              '<span><b></b><small></small></span><svg class="flip" viewBox="0 0 24 24"><path d="M10 6 8.590 7.410 13.170 12l-4.580 4.590L10 18l6-6z"/></svg>';
+            b.querySelector('b').textContent = s.name;
+            b.querySelector('small').textContent = where(s);
+            b.onclick = function () { choose(s); };
+            return b;
+          }));
+        }).catch(function () {
+          if (mine !== turn) return;
+          $('fBusy').hidden = true;
+          say(t('offline'), true);
+        });
+      }
+
+      // The hadith of the sign-in page, from the app's own file and in the
+      // app's own turn (lib/ui/hadith_card.dart).
+      function hadith() {
+        fetch('assets/assets/hadith/virtues.json').then(function (r) { return r.json(); }).then(function (j) {
+          if (gone || !j.hadith.length) return;
+          var n = pref('hadith_turn') || 0, h = j.hadith[n % j.hadith.length];
+          keep('hadith_turn', n + 1);
+          var p = $('fHadith').querySelectorAll('p');
+          p[0].textContent = h.saying ? h.narrator + '، عن النبي ﷺ قال:' : h.narrator + ' قال:';
+          p[1].textContent = h.words;
+          p[2].textContent = 'متفق عليه: البخاري (' + h.bukhari + ')، مسلم (' + h.muslim + ')';
+          $('fHadith').hidden = false;
+        }).catch(function () {});
+      }
+
+      // ---- signing in ----
+      function place() { $('fSchool').textContent = school.name; $('fPlace').textContent = where(school); }
+      function choose(s) {
+        school = s;
+        place();
+        error('');
+        $('fPass').value = '';
+        var draft = null;
+        try { draft = JSON.parse(pref('draft_login_' + s.id) || '{}').user; } catch (e) {}
+        $('fUser').value = draft || '';
+        pending = null;
+        waiting('');
+        view('signin');
+        $('fHadith').hidden = true;
+        hadith();
+        if (!app) history.pushState({ fast: 1 }, '');
+        $(draft ? 'fPass' : 'fUser').focus();
+      }
+      function error(m) { $('fErr').textContent = m; $('fErr').hidden = !m; }
+      function waiting(m) {
+        if (dead) return; // the message and its button stay
+        $('fWait').querySelector('span').textContent = m;
+        $('fWait').querySelector('.track').hidden = !!app;
+        $('fWait').hidden = !m;
+        $('fGo').disabled = $('fUser').readOnly = $('fPass').readOnly = !!m;
+      }
+      // Back to the search; a sign-in that has begun runs to its end.
+      function back() {
+        if (gone || !light || $('signin').hidden) return false;
+        if (working) return true;
+        pending = null;
+        $('fPass').value = '';
+        waiting('');
+        view('find');
+        return true;
+      }
+      function logIn(forgot) {
+        var u = $('fUser').value.trim(), p = $('fPass').value;
+        if (!forgot && (!u || !p)) { error(t('both')); return; }
+        error('');
+        waiting(t(app ? 'entering' : 'opening'));
+        working = !!app && !forgot;
+        ask({ do: forgot ? 'forgot' : 'login', user: u, pass: forgot ? '' : p,
+          id: school.id, code: school.code, name: school.name, city: school.city || '', district: school.district || '' });
+      }
+
+      $('fQ').addEventListener('input', function () { clearTimeout(timer); timer = setTimeout(search, 350); });
+      $('signin').addEventListener('submit', function (e) { e.preventDefault(); if (!$('fGo').disabled) logIn(false); });
+      $('fForgot').onclick = function () { logIn(true); };
+      $('fBack').onclick = back;
+      $('fHide').onclick = function () { $('fHadith').hidden = true; };
+      $('fMenu').onclick = function (e) { e.stopPropagation(); menu($('fItems').hidden); };
+      function menu(open) { $('fItems').hidden = !open; $('fMenu').setAttribute('aria-expanded', open); }
+      root.addEventListener('click', function () { menu(false); });
+      $('fSize').onclick = function () { open_('textSize'); };
+      $('fPrivacy').onclick = function () { window.open('privacy.html', '_blank', 'noopener'); };
+      root.querySelectorAll('[data-do]').forEach(function (b) { b.onclick = function () { open_(b.dataset.do); }; });
+      $('fLang').onclick = function () {
+        lang = lang === 'en' ? 'ar' : 'en';
+        keep('riwaq_lang', lang);
+        if (app) app(JSON.stringify({ do: 'lang', lang: lang }));
+        paint();
+        if ($('fQ').value.trim()) search();
+      };
+      $('fTheme').onclick = function () {
+        var m = isDark() ? 'light' : 'dark';
+        keep('riwaq_theme', m);
+        if (app) app(JSON.stringify({ do: 'theme', theme: m }));
+        paint();
+      };
+      function onBack() { if (!app) back(); }
+
+      // Keys typed here are for this page, not for the app behind it (which
+      // listens to the whole window and takes Tab for itself).
+      ['keydown', 'keyup'].forEach(function (k) {
+        window.addEventListener(k, function (e) {
+          if (gone || !shown || !light) return;
+          e.stopImmediatePropagation();
+          if (k === 'keyup') return;
+          if (e.key === 'Escape') menu(false);
+          if (e.key === 'Enter' && e.target === $('fQ')) { clearTimeout(timer); search(); }
+        }, true);
+      });
+      // Nor is the app behind it read out or reached by Tab.
+      new MutationObserver(function () {
+        if (gone || !shown || !light) return;
+        document.querySelectorAll('flutter-view').forEach(function (v) { v.inert = true; });
+      }).observe(document.body, { childList: true });
+
+      function done() {
+        if (gone) return;
+        gone = true;
+        pending = null;
+        $('fPass').value = '';
+        document.querySelectorAll('flutter-view').forEach(function (v) { v.inert = false; });
+        window.removeEventListener('popstate', onBack);
+        root.classList.add('gone');
+        setTimeout(function () { root.remove(); }, 200);
+      }
+      // The app drew its first page: the logo has done its work. If it never
+      // says it is ready, the first page gives way to the app's own.
+      window.addEventListener('flutter-first-frame', function () {
+        if (!light) { done(); return; }
+        setTimeout(function () { if (!app) done(); }, 8000);
+      });
+
+      return {
+        show: function () {
+          if (shown) return;
+          var p = new URLSearchParams(location.search);
+          light = !window.majalisAdmin && !signedIn() && pref('riwaq_demo_mode') !== true &&
+            !p.get('invite') && !p.get('support') && !p.get('supervise');
+          shown = true;
+          paint();
+          var first = Date.parse(pref('guide_video_first') || '');
+          $('fRun').toggleAttribute('hidden', !(isNaN(first) || Date.now() - first < 3 * 864e5));
+          if (window.majalisAdmin) $('splash').querySelector('h1').textContent = document.title;
+          view(light ? 'find' : 'splash');
+          root.hidden = false;
+          window.addEventListener('popstate', onBack);
+          watch();
+        },
+        hide: function () { root.hidden = true; shown = false; },
+        // Something typed here: no reload for a new version meanwhile.
+        typing: function () { return shown && light && !gone && !!($('fQ').value || $('fUser').value || pending); },
+        // For the app (lib/start_page_web.dart):
+        waiting: function () { return shown && light && !gone; },
+        ready: function (handler, donate) {
+          app = handler;
+          if (donate) $('fDonate').hidden = false;
+          $('fLoad').hidden = true;
+          if (!pending) return;
+          var what = pending;
+          pending = null;
+          if (what.do === 'login') { waiting(t('entering')); working = true; }
+          app(JSON.stringify(what));
+        },
+        failed: function (m) { working = false; waiting(''); error(m); $('fPass').focus(); },
+        back: back,
+        done: done
+      };
+    })();
+  </script>
   <!--
     You can customize the "flutter_bootstrap.js" script.
     This is useful to provide a custom configuration to the Flutter loader
@@ -71,11 +567,12 @@
       var note = document.createElement('div');
       note.dir = 'rtl';
       note.style.cssText = 'font:18px sans-serif;padding:24px;line-height:1.7';
-      function say(html) { note.innerHTML = html; if (!note.parentNode) document.body.appendChild(note); }
+      function say(html) { majalisStart.hide(); note.innerHTML = html; if (!note.parentNode) document.body.appendChild(note); }
       function startApp() {
         if (started) return;
         started = true;
         if (note.parentNode) note.parentNode.removeChild(note);
+        majalisStart.show();
         var s = document.createElement('script');
         s.src = 'flutter_bootstrap.js';
         s.async = true;
@@ -89,6 +586,7 @@
       } else if (!tabs) {
         startApp();
       } else {
+        majalisStart.show();
         var answered = false;
         tabs.onmessage = function (e) {
           var m = e.data || {};
@@ -216,7 +714,7 @@
       // Not in the middle of unsaved work (a recitation being marked): the
       // app sets window.majalisBusy meanwhile, and the reload waits.
       function reloadWhenFree() {
-        if (window.majalisBusy) { setTimeout(reloadWhenFree, 5000); return; }
+        if (window.majalisBusy || majalisStart.typing()) { setTimeout(reloadWhenFree, 5000); return; }
         window.location.reload();
       }
       navigator.serviceWorker.addEventListener('controllerchange', function () {
