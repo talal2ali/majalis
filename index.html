@@ -417,6 +417,11 @@
         view('signin');
         $('fHadith').hidden = true;
         hadith();
+        // Not where this school's check was passed these days (the app asks
+        // the server again by itself when the pass is over).
+        var passed = false;
+        try { passed = Object.keys(localStorage).some(function (k) { return k.indexOf('flutter.human_pass.' + s.id + '.') === 0; }); } catch (e) {}
+        if (!passed) majalisCaptchaLoad().catch(function () {});
         if (!app) history.pushState({ fast: 1 }, '');
         $(draft ? 'fPass' : 'fUser').focus();
       }
@@ -632,19 +637,22 @@
         ).format(new Date(day + 'T12:00:00'));
       } catch (e) { return null; }
     };
-    window.majalisCaptcha = function (siteKey, lang) {
-      function load() {
+    // Its script alone, ahead of need: the sign-in form asks for it while
+    // the person types, so the check starts at once (2026-12-16).
+    var captchaScript = null;
+    window.majalisCaptchaLoad = function () {
         if (window.turnstile) return Promise.resolve();
-        return new Promise(function (ok, fail) {
+        return captchaScript || (captchaScript = new Promise(function (ok, fail) {
           var s = document.createElement('script');
           s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
           s.async = true;
           s.onload = function () { ok(); };
-          s.onerror = function () { fail(new Error('captcha script')); };
+          s.onerror = function () { captchaScript = null; s.remove(); fail(new Error('captcha failed script')); };
           document.head.appendChild(s);
-        });
-      }
-      return load().then(function () {
+        }));
+    };
+    window.majalisCaptcha = function (siteKey, lang) {
+      return majalisCaptchaLoad().then(function () {
         return new Promise(function (ok, fail) {
           var box = document.createElement('div');
           // In the middle of the screen: at the bottom, some phone
@@ -656,13 +664,22 @@
           function end(f, v) {
             if (done) return;
             done = true;
+            clearTimeout(limit);
             setTimeout(function () { try { turnstile.remove(id); } catch (e) {} box.remove(); }, 0);
             f(v);
           }
           // Many errors pass (a dropped packet on a weak connection), and
           // Turnstile tries again by itself (retry: 'auto'): fail only at
           // the third error, or at the time limit below.
-          var errors = 0;
+          var errors = 0, limit = 0;
+          // On a slow line the box to tap came after 50 seconds and the
+          // minute ran out before anyone could (2026-12-16): the time
+          // starts again when the box appears.
+          function within(seconds) {
+            clearTimeout(limit);
+            limit = setTimeout(function () { end(fail, new Error('captcha failed timeout')); }, seconds * 1000);
+          }
+          within(100);
           var id = turnstile.render(box, {
             sitekey: siteKey,
             language: lang,
@@ -674,9 +691,9 @@
               if (++errors >= 3) end(fail, new Error('captcha failed ' + code));
               return true;
             },
-            'timeout-callback': function () { end(fail, new Error('captcha timeout')); },
+            'before-interactive-callback': function () { within(150); },
+            'timeout-callback': function () { end(fail, new Error('captcha failed timeout')); },
           });
-          setTimeout(function () { end(fail, new Error('captcha timeout')); }, 60000);
         });
       });
     };
