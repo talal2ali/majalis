@@ -77,12 +77,13 @@
           background: rgba(20,58,51,.94); border: 1px solid rgba(212,176,98,.4); border-radius: 14px; padding: 8px 12px;
           font-size: .8em; line-height: 1.45; font-weight: 700; white-space: nowrap; box-shadow: 0 10px 30px rgba(0,0,0,.25); }
   .chip i { font-style: normal; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 9px; background: rgba(212,176,98,.18); color: var(--gold); }
-  .c1 { top: 170px; right: calc(50% + 470px); } .c2 { top: 590px; right: calc(50% + 450px); }
-  .c3 { top: 190px; left: calc(50% + 470px); } .c4 { top: 610px; left: calc(50% + 450px); }
+  .c1 { top: 170px; right: calc(50% + 492px); } .c2 { top: 590px; right: calc(50% + 492px); }
+  .c3 { top: 190px; left: calc(50% + 492px); } .c4 { top: 600px; left: calc(50% + 492px); }
   .c4 { white-space: normal; width: 168px; }
 
-  /* the stage comes alive: the arch draws itself from both feet, the phones
-     rise, the middle one records mistakes (frames of the app itself) */
+  /* the stage comes alive: the arch draws itself from both feet, then the
+     phones open like a hand of cards, a light visits each of them and they turn
+     (the script at the end; without it the still phones are simply there) */
   .center .rays { animation: turn 120s linear infinite; }
   @keyframes turn { to { transform: rotate(360deg); } }
   .glint, .halo { opacity: 0; }
@@ -90,7 +91,6 @@
   @keyframes glint { 0% { stroke-dashoffset: .05; opacity: 0; } 8% { opacity: .85; } 52% { opacity: .85; } 60%, 100% { stroke-dashoffset: -1; opacity: 0; } }
   .js .halo { animation: halo 5s ease-in-out 2s infinite; }
   @keyframes halo { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
-  .side { animation: bob 7s ease-in-out infinite; } .side.right { animation-delay: -3.5s; }
   .chip { animation: bob 6s ease-in-out infinite; } .c2 { animation-delay: -1.5s; } .c3 { animation-delay: -3s; } .c4 { animation-delay: -4.5s; }
   @keyframes bob { 0%, 100% { translate: 0 -5px; } 50% { translate: 0 7px; } }
   /* .seen: its top is on screen (the arch); .near: the phones are too */
@@ -99,26 +99,23 @@
   @keyframes arch { from { stroke-dasharray: 0 1 0; } to { stroke-dasharray: .5 0 .5; } }
   .js .seen .finial { transform-box: fill-box; transform-origin: 50% 100%; animation: finial .9s cubic-bezier(.2,1.5,.4,1) 1.35s backwards; }
   @keyframes finial { from { opacity: 0; transform: translateY(5px) scale(.3); } }
-  .js .near .center .phone { animation: up 1.1s cubic-bezier(.2,.8,.2,1) backwards; }
-  @keyframes up { from { opacity: 0; translate: 0 90px; } }
-  .js .near > .side { animation: fan 1.1s cubic-bezier(.2,.8,.2,1) .5s backwards, bob 7s ease-in-out 1.6s infinite; }
-  @keyframes fan { from { opacity: 0; scale: .8; translate: var(--in) 40px; } to { opacity: 1; scale: 1; translate: 0 -5px; } }
-  .side.left { --in: 240px; } .side.right { --in: -240px; }
-  .js .near > .side.right { animation-delay: .5s, 1.6s; }
   .js .near > .chip { animation: pop .7s cubic-bezier(.2,1.4,.4,1) var(--d) backwards, bob 6s ease-in-out calc(var(--d) + .7s) infinite; }
   @keyframes pop { from { opacity: 0; scale: .6; } to { opacity: 1; scale: 1; translate: 0 -5px; } }
   .c1 { --d: 1.1s; } .c3 { --d: 1.3s; } .c2 { --d: 1.5s; } .c4 { --d: 1.7s; }
-  .chip, .chip i { transition: background .35s, color .35s, border-color .35s, box-shadow .35s; }
-  .chip.on { border-color: var(--gold); box-shadow: 0 0 34px rgba(212,176,98,.45); } .chip.on i { background: var(--gold); color: #1d2b25; }
-  .phone.shot img.live { position: absolute; inset: 0; opacity: 0; transition: opacity .28s; } .phone.shot img.live.on { opacity: 1; }
-  .finger { position: absolute; z-index: 3; width: 30px; height: 30px; margin: -15px 0 0 -15px; border-radius: 50%; pointer-events: none; opacity: 0;
-            background: rgba(31,77,69,.28); border: 2px solid rgba(31,77,69,.65); transition: left .6s cubic-bezier(.4,0,.2,1), top .6s cubic-bezier(.4,0,.2,1), opacity .3s; }
-  .finger.on { opacity: 1; } .finger.hit { animation: hit .45s ease-out; }
-  .finger::after { content: ""; position: absolute; inset: -2px; border-radius: 50%; border: 2px solid var(--gold2); opacity: 0; }
-  .finger.hit::after { animation: ring .6s ease-out; }
-  @keyframes hit { 40% { transform: scale(.68); background: rgba(31,77,69,.55); } }
-  @keyframes ring { from { opacity: 1; transform: scale(.7); } to { opacity: 0; transform: scale(2.2); } }
-  .pause { position: absolute; bottom: 20px; left: calc(50% + 148px); width: 36px; height: 36px; padding: 0; border-radius: 50%; display: grid; place-items: center; cursor: pointer;
+  .bob { position: absolute; left: 50%; bottom: 14px; width: 250px; margin-left: -125px; animation: float 6s ease-in-out infinite alternate; }
+  @keyframes float { from { transform: translateY(-4px); } to { transform: translateY(4px); } }
+  .card { position: relative; aspect-ratio: 250 / 520; perspective: 1500px; will-change: transform; }
+  .card .shade { position: absolute; inset: 6px; border-radius: 40px; box-shadow: 0 30px 55px rgba(0,0,0,.42); will-change: transform, opacity; }
+  .solid { position: absolute; inset: 0; transform-style: preserve-3d; will-change: transform; }
+  .solid > * { position: absolute; inset: 0; border-radius: 40px; }
+  .solid .slab { background: #7c8983; }
+  .solid .rim { inset: 38px auto 38px 50%; width: 16px; margin-left: -8px; border-radius: 3px; background: linear-gradient(90deg, #8b9892, #c3ccc7 45%, #8b9892); }
+  .face { backface-visibility: hidden; -webkit-backface-visibility: hidden; background: #0b1512; padding: 9px; box-shadow: inset 0 0 0 2px #33443e; }
+  .face .pics { position: relative; height: 100%; border-radius: 32px; overflow: hidden; background: #f8f3e8; }
+  .face img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; object-fit: cover; }
+  .face .dim { position: absolute; inset: 0; background: #0e2e28; opacity: 0; }
+  .face .ring { position: absolute; inset: -2px; border-radius: 42px; border: 2px solid #e8c877; opacity: 0; }
+  .pause { position: absolute; z-index: 2; bottom: 20px; left: calc(50% + 148px); width: 36px; height: 36px; padding: 0; border-radius: 50%; display: grid; place-items: center; cursor: pointer;
            background: rgba(20,58,51,.9); border: 1px solid rgba(212,176,98,.5); color: var(--gold); opacity: .75; }
   .pause[hidden] { display: none; } .pause:hover, .pause:focus-visible { opacity: 1; }
   .pause svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
@@ -290,7 +287,7 @@
   footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 14px; align-items: center; }
   footer nav a { margin-inline-start: 18px; text-decoration: none; color: #dfe7e2; }
 
-  @media (max-width: 1320px) { .chip { display: none; } }
+  @media (max-width: 1400px) { .chip { display: none; } }
   @media (max-width: 1000px) {
     .links { display: none; }
     .side { display: none; }
@@ -389,7 +386,7 @@
             <path d="M51.62 11.67 A5.0 5.0 0 1 1 45.27 18.02 A4.6 4.6 0 1 0 51.62 11.67Z" fill="#e0c176"/>
           </g></g>
         </svg>
-        <div class="phone shot"><div class="screen"><img src="about-img/recite.webp" id="live" alt="التسميع على المصحف: خطآن مسجّلان وقائمة أنواع الخطأ مفتوحة، وفيها زر إضافة نوع جديد" width="585" height="1266" decoding="async"></div></div>
+        <div class="phone shot"><div class="screen"><img src="about-img/recite.webp" alt="التسميع على المصحف: خطآن مسجّلان وقائمة أنواع الخطأ مفتوحة، وفيها زر إضافة نوع جديد" width="585" height="1266" decoding="async"></div></div>
         <button class="pause" type="button" hidden aria-label="إيقاف الحركة" title="إيقاف الحركة"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="p1" d="M8.5 6v12M15.5 6v12"/><path class="p2" d="M8 5.5l10.5 6.5L8 18.5z"/></svg></button>
       </div>
       <div class="chip c1"><i>☝</i>الخطأ بلمسة</div>
@@ -422,7 +419,7 @@
     <div class="head"><div class="orn"><svg><use href="#orn"/></svg></div><h2>ما يميّزنا</h2></div>
     <div class="pillars">
       <div class="pillar rise" style="--i:0"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><g class="tap"><circle class="rip" cx="12" cy="7" r="4"/><path d="M9.500 13V6.500a1.700 1.700 0 0 1 3.400 0V11l4.300.9c1.200.3 1.900 1.300 1.700 2.500l-.7 4.100A3 3 0 0 1 15.200 21h-2.700a3 3 0 0 1-2.400-1.200L6.200 14.800c-.9-1.300.8-2.700 2-1.700z"/></g></svg></div><h3>الخطأ بلمسة</h3><p>على الكلمة نفسها في المصحف</p>
-        <details class="more"><summary>المزيد</summary><p>يلمس المعلم الكلمة ويختار نوع الخطأ: نسيان، تردد، تبديل، تجويد. ويستطيع المدير إضافة أنواع أخرى لمدرسته، مثل «وقف خاطئ». ولكل نوع لونه، فيبقى الخطأ ظاهرًا في موضعه كلما فُتحت الصفحة.</p></details></div>
+        <details class="more"><summary>المزيد</summary><p>يلمس المعلم الكلمة ويختار نوع الخطأ: نسيان، تردد، تبديل، تجويد. ويستطيع المدير إضافة أنواع أخرى لمدرسته. ولكل نوع لونه، فيبقى الخطأ ظاهرًا في موضعه كلما فُتحت الصفحة.</p></details></div>
       <div class="pillar rise" style="--i:1"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.500h10a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-13a2 2 0 0 1 2-2z"/><path class="draw d1" pathLength="1" d="m8 9 1.300 1.300L11.800 7.800"/><path class="draw d2" pathLength="1" d="m8 15.500 1.300 1.300 2.500-2.500"/><path d="M14 9.500h2.200M14 16h2.200"/></svg></div><h3>اختبارات تلقائية</h3><p>من المواضع الأكثر خطأً</p>
         <details class="more"><summary>المزيد</summary><p>يحدّد المعلم النطاق وعدد الأسئلة، فتُنشأ الأسئلة وحدها مما حفظه الطالب، وتُقدَّم المواضع التي أخطأ فيها أكثر. والتقدير يُحسب تلقائيًا.</p></details></div>
       <div class="pillar rise" style="--i:2"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="w w3" d="M2.500 9a14 14 0 0 1 19 0"/><path class="w w2" d="M5.800 12.600a9 9 0 0 1 12.400 0"/><path class="w w1" d="M9 16.100a4.400 4.400 0 0 1 6 0"/><circle cx="12" cy="19.500" r=".9" fill="currentColor"/><path d="M4 3.500 20 20.500"/></svg></div><h3>دون إنترنت</h3><p>الحلقة لا تتوقف</p>
@@ -550,73 +547,97 @@
     }, { threshold: .2 });
     document.querySelectorAll('.rise').forEach(function (e) { seen.observe(e); });
   }
-  // The middle phone records three mistakes, with pictures of the app itself:
-  // a tap on the word, a tap on the mistake's type, and the word is marked.
+  // The three phones: they open like a hand of cards, a light visits the right
+  // one, the middle and the left, then they turn in the same order and each
+  // shows the next screen. No phone crosses another. The movement is written
+  // out once as keyframes, and the browser plays them itself.
   (function () {
-    var stage = document.querySelector('.stage'), still = document.getElementById('live');
-    if (!('IntersectionObserver' in window)) return;
-    var calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    new IntersectionObserver(function (l) {
-      var on = l[l.length - 1].isIntersecting;
-      stage.classList.toggle('away', !on);
-      if (on) stage.classList.add('seen');
+    const stage = document.querySelector('.stage'), center = stage.querySelector('.center');
+    if (!('IntersectionObserver' in window) || !Element.prototype.animate) return;
+    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const PICS = [...['.center .phone img', '.side.right img', '.side.left img'].map(s => stage.querySelector(s))].map(g => ({ src: g.getAttribute('src'), alt: g.alt }));
+    // one curve for every movement: it starts and stops without a jolt
+    const cl = t => t < 0 ? 0 : t > 1 ? 1 : t, ease = t => (t = cl(t), t * t * t * (t * (6 * t - 15) + 10));
+    // ms; REACH: how far below the phones the hand holds them, SMALL: the side ones' size
+    const OPEN = 1000, SPREAD = 1300, START = 2500, LIT = 1800, MOVE = 800, TURN = 1200, GAP = 160, HOLD = 3000, REACH = 2515, SMALL = .78;
+
+    // place: 0 middle, 1 right, 2 left
+    function motion(place, wide) {
+      const n = [1, 0, 2][place], lean = [0, 8, -8][place], size = place ? SMALL : 1;
+      const round = wide ? 3 * LIT + TURN + 2 * GAP + 500 : HOLD + TURN, turnAt = wide ? 3 * LIT + 150 + n * GAP : HOLD;
+      const at = (a, s, y) => { const r = a * Math.PI / 180; return `translate(${(Math.sin(r) * REACH).toFixed(2)}px, ${((1 - Math.cos(r)) * REACH + y).toFixed(2)}px) rotate(${a.toFixed(3)}deg) scale(${s.toFixed(4)})`; };
+      function intro(t) {
+        const up = ease(t / OPEN), o = ease((t - OPEN) / SPREAD);
+        // the side ones wait unseen behind the first until it is whole
+        return { card: at(lean * o, 1 - (1 - size) * o, (1 - up) * 90), seen: place ? +(t >= OPEN) : up, dim: place ? .5 * (1 - o) : 0, shade: place ? o : 1 };
+      }
+      function pose(t) {
+        const c = Math.floor(t / round), u = t - c * round, e = ease((u - turnAt) / TURN), edge = Math.sin(e * Math.PI);
+        const lit = wide ? ease((u - n * LIT) / MOVE) - ease((u - (n + 1) * LIT) / MOVE) : 0, all = wide ? ease(u / MOVE) - ease((u - 3 * LIT) / MOVE) : 0;
+        // the screen on the hidden side changes while nobody sees it
+        const now = c + (e > .5 ? 1 : 0), other = (e > 0 && e <= .5) || (e === 0 && u > 600) ? c + 1 : now - 1;
+        return { card: at(lean, size, -14 * lit), turn: 180 * (c + e), dim: .34 * (all - lit) + .22 * edge, ring: .9 * lit, shade: `scaleX(${(1 - .75 * edge).toFixed(3)})`,
+                 pic: side => ((place + (now % 2 === side ? now : other)) % 3 + 3) % 3 };
+      }
+      return { round, intro, pose };
+    }
+    function keys(f, length) {
+      const n = Math.round(length / 25), all = [];
+      for (let i = 0; i <= n; i++) all.push({ offset: i / n, ...f(i === n ? length - .001 : i * length / n) });
+      const same = (a, b) => Object.keys(a).every(k => k === 'offset' || a[k] === b[k]);
+      return all.filter((k, i) => !i || i === n || !same(k, all[i - 1]) || !same(k, all[i + 1]));
+    }
+
+    let plays = [], wide, ready = false;
+    const still = () => stage.classList.contains('paused') || stage.classList.contains('away');
+    function build() {
+      const at = plays.length && plays[0].currentTime ? START : 0; // a turned device: go on from the open hand
+      plays.forEach(a => a.cancel()); plays = [];
+      stage.querySelectorAll('.phone, .bob').forEach(e => e.remove());
+      wide = innerWidth > 1000;
+      (wide ? [2, 1, 0] : [0]).forEach(p => {
+        const bob = document.createElement('div'); bob.className = 'bob'; bob.style.animationDelay = -[0, 2.2, 4.1][p] + 's';
+        const pics = PICS.map(() => '<img>').join(''), face = r => `<div class="face" style="transform: rotateY(${r}deg) translateZ(8px)"><div class="pics">${pics}<div class="dim"></div></div><div class="ring"></div></div>`;
+        bob.innerHTML = '<div class="card"><div class="shade"></div><div class="solid">' + [-7, -3.5, 0, 3.5, 7].map(z => `<div class="slab" style="transform: translateZ(${z}px)"></div>`).join('')
+          + [124, -124].map(x => `<div class="rim" style="transform: translateX(${x}px) rotateY(90deg)"></div>`).join('') + face(0) + face(180) + '</div></div>';
+        center.insertBefore(bob, center.querySelector('.pause'));
+        const all = s => [...bob.querySelectorAll(s)], { round, intro, pose } = motion(p, wide), cycle = 6 * round;
+        const once = (e, f) => plays.push(e.animate(keys(f, START), { duration: START, fill: 'backwards' }));
+        const loop = (e, f) => plays.push(e.animate(keys(f, cycle), { duration: cycle, delay: START, iterations: Infinity }));
+        const card = all('.card')[0], shade = all('.shade')[0];
+        once(card, t => ({ transform: intro(t).card, opacity: intro(t).seen.toFixed(3) })); once(shade, t => ({ opacity: intro(t).shade.toFixed(3) }));
+        loop(card, t => ({ transform: pose(t).card })); loop(shade, t => ({ transform: pose(t).shade })); loop(all('.solid')[0], t => ({ transform: `rotateY(${pose(t).turn.toFixed(2)}deg)` }));
+        all('.dim').forEach(e => { once(e, t => ({ opacity: intro(t).dim.toFixed(3) })); loop(e, t => ({ opacity: pose(t).dim.toFixed(3) })); });
+        all('.ring').forEach(e => loop(e, t => ({ opacity: pose(t).ring.toFixed(3) })));
+        all('.face').forEach((F, side) => [...F.querySelectorAll('img')].forEach((g, i) => {
+          g.src = PICS[i].src; g.alt = !side && i === p ? PICS[i].alt : ''; // said once to screen readers
+          g.style.opacity = +(i === (p + side) % 3);
+          loop(g, t => ({ opacity: +(pose(t).pic(side) === i) }));
+        }));
+      });
+      plays.forEach(a => { a.currentTime = calm ? START : at; if (calm || still()) a.pause(); });
+    }
+    const go = () => { if (ready && !calm) plays.forEach(a => still() ? a.pause() : a.play()); };
+    addEventListener('resize', () => { if (ready && wide !== innerWidth > 1000) build(); });
+
+    new IntersectionObserver(l => {
+      const on = l[l.length - 1].isIntersecting;
+      stage.classList.toggle('away', !on); if (on) stage.classList.add('seen'); go();
     }).observe(stage);
-    var near = new IntersectionObserver(function (l) {
+    const near = new IntersectionObserver(async l => {
       if (!l[l.length - 1].isIntersecting) return;
-      near.disconnect(); stage.classList.add('seen', 'near'); if (!calm) setTimeout(play, 1900);
+      near.disconnect();
+      try { await Promise.all(PICS.map(p => { const g = new Image(); g.src = p.src; return g.decode(); })); build(); ready = true; }
+      catch (e) {} // a picture did not come: the still phones stay
+      stage.classList.add('seen', 'near');
+      if (ready && !calm) button.hidden = false;
     }, { rootMargin: '0px 0px -25% 0px' });
-    near.observe(stage.querySelector('.center .phone'));
-    if (calm) return;
-    var button = stage.querySelector('.pause'), touch = stage.querySelector('.c1');
-    button.addEventListener('click', function () {
-      var off = stage.classList.toggle('paused');
+    const button = stage.querySelector('.pause');
+    button.addEventListener('click', () => {
+      const off = stage.classList.toggle('paused'); go();
       button.setAttribute('aria-label', off ? 'تشغيل الحركة' : 'إيقاف الحركة'); button.title = button.getAttribute('aria-label');
     });
-    button.hidden = false;
-    // Counts only the time the stage is on screen and not paused.
-    function wait(ms) {
-      return new Promise(function (done) {
-        var id = setInterval(function () {
-          if (document.hidden || stage.classList.contains('paused') || stage.classList.contains('away')) return;
-          if ((ms -= 50) <= 0) { clearInterval(id); done(); }
-        }, 50);
-      });
-    }
-    async function play() {
-      var names = ['live-0', 'live-1', 'live-2', 'live-3', 'live-4', 'recite', 'live-6'], frames;
-      try {
-        frames = await Promise.all(names.map(function (n) {
-          var i = new Image(); i.className = 'live'; i.alt = ''; i.src = 'about-img/' + n + '.webp';
-          return i.decode().then(function () { return i; });
-        }));
-      } catch (e) { return; } // a picture did not come: the still one stays
-      frames.forEach(function (i) { still.parentNode.appendChild(i); });
-      var finger = document.createElement('span'); finger.className = 'finger'; still.parentNode.appendChild(finger);
-      var shown = null;
-      // The new picture fades in over the old one, which leaves only after.
-      async function show(n) {
-        var next = frames[n], old = shown; shown = next;
-        next.style.zIndex = 2; if (old) old.style.zIndex = 1;
-        next.classList.add('on'); await wait(300); if (old) old.classList.remove('on');
-      }
-      async function tap(x, y) {
-        finger.style.left = x / 3.9 + '%'; finger.style.top = y / 8.44 + '%'; finger.classList.add('on');
-        await wait(750); finger.classList.add('hit'); touch.classList.add('on'); await wait(200);
-      }
-      async function lift() { await wait(350); finger.classList.remove('hit'); touch.classList.remove('on'); }
-      // [the word], [the type in the list], in the pictures' own 390 × 844.
-      var marks = [[355, 400, 343, 305], [176, 366, 271, 272], [309, 537, 327, 482]];
-      finger.style.left = '60%'; finger.style.top = '80%';
-      for (;;) {
-        await show(0); await wait(900);
-        for (var k = 0; k < marks.length; k++) {
-          var m = marks[k];
-          await tap(m[0], m[1]); await show(2 * k + 1); await lift(); await wait(k === 2 ? 900 : 350);
-          await tap(m[2], m[3]); await show(2 * k + 2); await lift(); await wait(600);
-        }
-        finger.classList.remove('on'); await wait(2600);
-      }
-    }
+    near.observe(stage.querySelector('.center .phone'));
   })();
   document.querySelectorAll('.tabs button').forEach(function (b) {
     b.addEventListener('click', function () {
