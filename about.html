@@ -127,15 +127,10 @@
            box-shadow: 0 30px 60px rgba(0,0,0,.35), inset 0 0 0 2px #2a3a35; }
   .screen { width: 100%; height: 100%; border-radius: 32px; overflow: hidden; background: var(--ivory); color: var(--text);
             display: flex; flex-direction: column; text-align: right; font-size: 11px; line-height: 1.5; position: relative; }
-  .notch { position: absolute; top: 7px; left: 50%; transform: translateX(-50%); width: 80px; height: 18px; background: #0b1512; border-radius: 12px; z-index: 2; }
   .phone.shot { width: 250px; height: auto; }
   .phone.shot .screen { height: auto; aspect-ratio: 390 / 844; background: #f8f3e8; }
   .phone.shot img { display: block; width: 100%; height: 100%; object-fit: cover; }
   .role .vis .phone.shot { width: 208px; height: auto; }
-  .bar { padding: 30px 12px 8px; border-bottom: 1px solid var(--line); }
-  .bar b { display: block; color: var(--ink); font-size: 13px; }
-  .bar span { color: var(--muted); font-size: 10px; }
-  .body { flex: 1; padding: 8px; overflow: hidden; }
   .mpage { background: var(--card); border: 1px solid var(--gold2); border-radius: 8px; padding: 6px 8px; color: #1a1a1a; }
   .mpage .title { text-align: center; font-family: Hafs; font-size: 15px; color: var(--ink); border: 1px solid var(--gold2); border-radius: 6px; margin-bottom: 4px; }
   .mpage .text { font-family: Hafs; font-size: 15.5px; line-height: 2.05; text-align: justify; }
@@ -149,11 +144,6 @@
   .bottom .u { flex: .55; border: 1px solid var(--line); color: var(--ink); font-size: 10px; }
   .bottom .d { background: var(--green2); color: #fff; font-size: 15px; }
   .bottom .n { background: #d9e8e2; color: var(--ink); }
-  .row { display: flex; justify-content: space-between; align-items: center; gap: 6px; background: var(--card); border: 1px solid var(--line);
-         border-radius: 10px; padding: 7px 9px; margin-bottom: 6px; }
-  .row b { color: var(--ink); font-size: 12px; }
-  .tag { border-radius: 999px; padding: 1px 8px; font-size: 9.5px; font-weight: 700; white-space: nowrap; }
-  .t-red { background: #fde7e7; color: #c62828; } .t-or { background: #fff0e0; color: #d84315; } .t-gr { background: #e8f1ea; color: #2e6b4f; }
   .note { background: var(--soft); border-radius: 10px; padding: 7px 9px; color: var(--ink); font-weight: 700; text-align: center; margin-top: 4px; }
   .stu { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 7px 8px; margin-bottom: 6px; }
   .stu b { color: var(--ink); font-size: 12px; }
@@ -467,15 +457,7 @@
       <div class="vis"><div class="phone shot"><div class="screen"><img src="about-img/dashboard.webp" alt="لوحة المدرسة للمدير" width="585" height="1266" loading="lazy" decoding="async"></div></div></div></div>
     <div class="role" id="r-s"><div class="txt"><h3>المشرف</h3>
       <ul><li>زيارات الحلقات</li><li>التقييم على المصحف</li><li>ملاحظات للمعلمين</li><li>تقرير لكل حلقة</li></ul></div>
-      <div class="vis"><div class="phone"><div class="screen"><div class="notch"></div>
-        <div class="bar"><b>زيارة · حلقة أبي بن كعب</b><span>تقييم ٥ طلاب</span></div>
-        <div class="body">
-          <div class="row"><b>زيد</b><span class="tag t-gr">ممتاز</span></div>
-          <div class="row"><b>عبدالله</b><span class="tag t-gr">جيد جدًا</span></div>
-          <div class="row"><b>محمد</b><span class="tag t-or">جيد</span></div>
-          <div class="row"><b>عمر</b><span class="tag t-gr">ممتاز</span></div>
-          <div class="row"><b>يوسف</b><span class="tag t-red">يعيد</span></div>
-        </div></div></div></div></div>
+      <div class="vis"><div class="phone shot"><div class="screen"><img src="about-img/supervisor.webp" alt="تقييم المشرف على المصحف: ثلاثة أسئلة والتقدير بالكلمات" width="585" height="1266" loading="lazy" decoding="async"></div></div></div></div>
     <div class="role" id="r-p"><div class="txt"><h3>ولي الأمر</h3>
       <ul><li>رابط خاص بابنه</li><li>رسالة من المعلم بواتساب</li><li>الحفظ والأخطاء والحضور</li><li>دون حساب ولا كلمة مرور</li></ul></div>
       <div class="vis"><div class="phone shot"><div class="screen"><img src="about-img/parent.webp" alt="رسالة ولي الأمر يعدّلها المعلم ويرسلها بواتساب" width="585" height="1266" loading="lazy" decoding="async"></div></div></div></div>
