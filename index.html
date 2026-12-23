@@ -645,54 +645,154 @@
           s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
           s.async = true;
           s.onload = function () { ok(); };
-          s.onerror = function () { captchaScript = null; s.remove(); fail(new Error('captcha failed script')); };
+          function drop() { if (window.turnstile) return; captchaScript = null; s.remove(); fail(new Error('captcha failed script')); }
+          s.onerror = drop;
+          setTimeout(drop, 90000); // never came: ask for it again
           document.head.appendChild(s);
         }));
     };
+    // On a weak connection, anywhere (Talal, 2026-12-23): it says that the
+    // line is slow and keeps trying, begins again once by itself, and then
+    // waits for a tap instead of failing the sign-in. Seconds:
+    window.majalisCaptchaTimes = { slow: 10, first: 120, second: 180, box: 300 };
     window.majalisCaptcha = function (siteKey, lang) {
-      return majalisCaptchaLoad().then(function () {
-        return new Promise(function (ok, fail) {
-          var box = document.createElement('div');
-          // In the middle of the screen: at the bottom, some phone
-          // browsers' own bars hid it, and the wait ran out (2026-12-03).
-          box.style.cssText = 'position:fixed;left:50%;top:50%;' +
-            'transform:translate(-50%,-50%);z-index:2147483647';
-          document.body.appendChild(box);
-          var done = false;
-          function end(f, v) {
-            if (done) return;
-            done = true;
-            clearTimeout(limit);
-            setTimeout(function () { try { turnstile.remove(id); } catch (e) {} box.remove(); }, 0);
-            f(v);
+      var W = lang === 'en' ? {
+        title: 'Checking you are a person',
+        slow: 'The connection is slow. We are still trying; there is nothing you need to do.',
+        tap: 'Tap the box to confirm you are a person. Take your time.',
+        over: 'The connection is slow and the check did not finish.',
+        again: 'Try again', cancel: 'Cancel'
+      } : {
+        title: 'التحقق من أنك إنسان',
+        slow: 'الاتصال بطيء، وما زلنا نحاول. لا تحتاج إلى فعل شيء.',
+        tap: 'اضغط على المربع لتأكيد أنك إنسان. خذ وقتك.',
+        over: 'الاتصال بطيء ولم يكتمل التحقق.',
+        again: 'اضغط لإعادة المحاولة', cancel: 'إلغاء'
+      };
+      var mode = null;
+      try { mode = JSON.parse(localStorage.getItem('flutter.riwaq_theme')); } catch (e) {}
+      var dark = mode === 'dark' || (mode !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches);
+      return new Promise(function (ok, fail) {
+        var T = window.majalisCaptchaTimes;
+        // In the middle of the screen: at the bottom, some phone browsers'
+        // own bars hid it, and the wait ran out (2026-12-03). Nothing is
+        // seen unless there is a box to tap or the line is slow.
+        var veil = document.createElement('div');
+        veil.style.cssText = 'position:fixed;inset:0;z-index:2147483647;display:flex;align-items:center;' +
+          'justify-content:center;padding:16px;opacity:0;pointer-events:none';
+        var card = document.createElement('div');
+        card.dir = lang === 'en' ? 'ltr' : 'rtl';
+        card.setAttribute('role', 'dialog');
+        card.setAttribute('aria-label', W.title);
+        card.style.cssText = 'box-sizing:border-box;width:100%;max-width:350px;padding:20px 16px 10px;border-radius:20px;' +
+          'text-align:center;font:16px/1.7 NotoSansArabic,Roboto,system-ui,sans-serif;box-shadow:0 8px 30px rgba(0,0,0,.25);' +
+          (dark ? 'background:#16231F;color:#E9E1CC' : 'background:#FFFDF7;color:#24332F');
+        function add(tag, css) {
+          var e = document.createElement(tag);
+          e.style.cssText = css;
+          card.appendChild(e);
+          return e;
+        }
+        add('div', 'font-weight:700;font-size:18px').textContent = W.title;
+        var words = add('div', 'margin:6px 0 12px');
+        words.setAttribute('role', 'status');
+        var place = add('div', 'display:flex;justify-content:center');
+        var again = add('button', 'display:none;width:100%;min-height:50px;border:0;border-radius:14px;font:inherit;' +
+          'font-weight:700;cursor:pointer;' + (dark ? 'background:#8CCBB4;color:#0F1A18' : 'background:#1F4D45;color:#FBF6EC'));
+        var cancel = add('button', 'min-height:44px;padding:0 18px;margin-top:6px;border:0;background:none;font:inherit;' +
+          'cursor:pointer;color:' + (dark ? '#8CCBB4' : '#1F4D45'));
+        again.type = cancel.type = 'button';
+        again.textContent = W.again;
+        cancel.textContent = W.cancel;
+        veil.appendChild(card);
+        document.body.appendChild(veil);
+
+        // [turn] tells the words of an attempt that is over from this one's.
+        var done = false, turn = 0, tries = 0, why = '', id = null, limit = 0, slow = 0, wait = 0;
+        function show(text) {
+          words.textContent = text;
+          veil.style.opacity = 1;
+          veil.style.pointerEvents = 'auto';
+          veil.style.background = 'rgba(0,0,0,.45)';
+        }
+        function clean() {
+          turn++;
+          clearTimeout(limit); clearTimeout(slow); clearTimeout(wait);
+          try { if (id !== null) turnstile.remove(id); } catch (e) {}
+          id = null;
+          place.replaceChildren();
+        }
+        function end(f, v) {
+          if (done) return;
+          done = true;
+          // Not inside Turnstile's own call.
+          setTimeout(function () { clean(); veil.remove(); }, 0);
+          f(v);
+        }
+        function within(seconds) {
+          clearTimeout(limit);
+          limit = setTimeout(function () { over('timeout'); }, seconds * 1000);
+        }
+        // This attempt did not finish: once more by itself, then by a tap.
+        function over(code) {
+          why = code;
+          clean();
+          if (tries < 2) { attempt(); return; }
+          again.style.display = 'block';
+          show(W.over);
+          again.focus();
+        }
+        function attempt() {
+          var mine = ++turn, errors = 0;
+          tries++;
+          again.style.display = 'none';
+          if (tries > 1) show(W.slow);
+          else slow = setTimeout(function () { show(W.slow); }, T.slow * 1000);
+          within(tries > 1 ? T.second : T.first);
+          (function load() {
+            majalisCaptchaLoad().then(function () { if (mine === turn && !done) render(); }, function () {
+              if (mine !== turn || done) return;
+              why = 'script';
+              wait = setTimeout(load, 3000);
+            });
+          })();
+          function live(f) { return function (x) { if (mine === turn && !done) return f(x); return true; }; }
+          function render() {
+            var box = document.createElement('div');
+            place.appendChild(box);
+            id = turnstile.render(box, {
+              sitekey: siteKey,
+              language: lang,
+              theme: dark ? 'dark' : 'light',
+              appearance: 'interaction-only',
+              retry: 'auto',
+              callback: live(function (t) { end(ok, t); }),
+              // Many errors pass (a dropped packet), and Turnstile tries
+              // again by itself: the attempt is over only at the third.
+              // 1101xx, 1102xx and 4000xx are our own settings, which no
+              // second try mends. The code is sent on to the owner.
+              'error-callback': live(function (code) {
+                if (/^(110[12]|4000)/.test(code)) end(fail, new Error('captcha failed ' + code));
+                else if (++errors >= 3) setTimeout(live(function () { over(code); }), 0);
+                return true;
+              }),
+              // The box to tap can come late on a slow line (2026-12-16):
+              // the time starts again when it does.
+              'before-interactive-callback': live(function () {
+                clearTimeout(slow);
+                show(W.tap);
+                within(T.box);
+              }),
+              // The box was not tapped in its time: Turnstile puts a new
+              // one by itself (refresh-timeout: auto), so nothing failed.
+              'timeout-callback': function () {}
+            });
           }
-          // Many errors pass (a dropped packet on a weak connection), and
-          // Turnstile tries again by itself (retry: 'auto'): fail only at
-          // the third error, or at the time limit below.
-          var errors = 0, limit = 0;
-          // On a slow line the box to tap came after 50 seconds and the
-          // minute ran out before anyone could (2026-12-16): the time
-          // starts again when the box appears.
-          function within(seconds) {
-            clearTimeout(limit);
-            limit = setTimeout(function () { end(fail, new Error('captcha failed timeout')); }, seconds * 1000);
-          }
-          within(100);
-          var id = turnstile.render(box, {
-            sitekey: siteKey,
-            language: lang,
-            appearance: 'interaction-only',
-            retry: 'auto',
-            callback: function (t) { end(ok, t); },
-            // The code says why (Cloudflare's list): sent on to the owner.
-            'error-callback': function (code) {
-              if (++errors >= 3) end(fail, new Error('captcha failed ' + code));
-              return true;
-            },
-            'before-interactive-callback': function () { within(150); },
-            'timeout-callback': function () { end(fail, new Error('captcha failed timeout')); },
-          });
-        });
+        }
+        again.onclick = function () { tries = 1; attempt(); };
+        // Given up after attempts that did not finish: the owner hears why.
+        cancel.onclick = function () { end(fail, new Error('captcha failed ' + (why || 'cancelled'))); };
+        attempt();
       });
     };
   </script>
