@@ -98,14 +98,6 @@
   #fast .fill { border: 0; background: var(--main); color: var(--on); font-size: 20px; margin-top: 24px; }
   #fast .fill:disabled, #fast .outl:disabled { opacity: .55; cursor: default; }
   #fast .link { display: table; margin: 8px auto 0; border: 0; background: none; color: var(--main); font-size: 15px; padding: 10px 12px; text-decoration: none; }
-  #fast .video { position: relative; display: flex; width: max-content; max-width: 100%; margin: 40px auto 0; align-items: center; gap: 8px; padding: 10px 18px; border-radius: 30px;
-    background: var(--soft); color: var(--softInk); font-weight: 700; text-decoration: none; box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--gold) 55%, transparent); }
-  /* The line that runs round the video button in a device's first days
-     (lib/ui/guide_video.dart). */
-  #fast .video .run { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; pointer-events: none; overflow: visible; }
-  #fast .run rect { x: 1.5px; y: 1.5px; width: calc(100% - 3px); height: calc(100% - 3px); rx: 22px; stroke: #A0602F; stroke-width: 3.5; stroke-linecap: round;
-    stroke-dasharray: 22 200; stroke-dashoffset: 24; opacity: 0; filter: drop-shadow(0 0 4px var(--gold)); animation: fastline 7s linear infinite; }
-  @keyframes fastline { 0% { stroke-dashoffset: 22; opacity: 0; } 4% { opacity: 1; } 33% { opacity: 1; } 37% { stroke-dashoffset: -100; opacity: 0; } 100% { stroke-dashoffset: -100; opacity: 0; } }
   #fast .hadith { margin-top: 28px; background: var(--card); border: 1px solid color-mix(in srgb, var(--gold) 60%, transparent); border-radius: 16px; padding: 6px 14px 12px; }
   #fast .hadith p { margin: 0 0 4px; color: var(--muted); font-size: 13.5px; }
   #fast .hadith .words { font-size: 17px; line-height: 1.9; color: var(--ink); }
@@ -169,8 +161,7 @@
           <h2 data-t="orNew"></h2>
           <button class="wide outl" type="button" data-do="register"><svg viewBox="0 0 24 24"><path d="M15 17h2v-3h1v-2l-1-5H2l-1 5v2h1v6h9v-6h4v3zm-6 1H4v-4h5v4zM2 4h15v2H2zM20 18v-3h-2v3h-3v2h3v3h2v-3h3v-2h-3z"/></svg><span data-t="start"></span></button>
           <div class="load" id="fLoad" role="status" hidden><span data-t="opening"></span><div class="track"><i></i></div></div>
-          <a class="video" href="https://youtu.be/6eRh2S3AXUU" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5v-9l6 4.5-6 4.5z"/></svg><span data-t="video"></span><svg class="run" id="fRun" hidden aria-hidden="true"><rect pathLength="100"/></svg></a>
-          <a class="link" href="about.html" target="_blank" rel="noopener" data-t="about"></a>
+          <a class="link" style="margin-top: 28px" href="about.html" target="_blank" rel="noopener" data-t="about"></a>
           <button class="link" type="button" id="fDonate" data-do="donate" data-t="donate" hidden></button>
         </main>
       </div>
@@ -210,7 +201,7 @@
       var KEY = 'sb_publishable_Cl6VrTBe2DgKTmxfSIWlnQ_ddOYc3ky';
       var T = {
         ar: { name: 'مجالس القرآن', what: 'لإدارة حلقات التحفيظ', find: 'ابحث عن مدرستك', school: 'اسم المدرسة أو رقمها',
-          orNew: 'أو سجّل مدرسة جديدة', start: 'ابدأ التسجيل', video: 'شرح التطبيق بالفيديو', about: 'تعرّف على مجالس القرآن',
+          orNew: 'أو سجّل مدرسة جديدة', start: 'ابدأ التسجيل', about: 'تعرّف على مجالس القرآن',
           donate: 'ادعم المشروع', size: 'حجم الخط', dark: 'الوضع الليلي', menu: 'خيارات', invite: 'لديّ رابط دعوة (للمعلم)',
           demo: 'وضع التجربة', privacy: 'سياسة الخصوصية', user: 'اسم المستخدم', pass: 'كلمة المرور', enter: 'دخول',
           forgot: 'نسيت كلمة المرور؟', back: 'رجوع', loading: 'جارٍ التحميل…', opening: 'جارٍ تحميل التطبيق…',
@@ -220,7 +211,7 @@
           broken: 'تعذّر تحميل التطبيق. تحقق من الاتصال ثم أعد المحاولة.', again: 'أعد المحاولة',
           district: function (d, c) { return 'حي ' + d + ' · ' + c; } },
         en: { name: 'Majalis al-Quran', what: 'Quran halaqa management', find: 'Find your school', school: 'School name or code',
-          orNew: 'Or register a new school', start: 'Start registering', video: 'Video guide to the app', about: 'About Majalis al-Quran',
+          orNew: 'Or register a new school', start: 'Start registering', about: 'About Majalis al-Quran',
           donate: 'Support the project', size: 'Text size', dark: 'Dark mode', menu: 'Options', invite: 'I have an invitation link (Teacher)',
           demo: 'Demo mode', privacy: 'Privacy policy', user: 'Username', pass: 'Password', enter: 'Sign in',
           forgot: 'Forgot your password?', back: 'Back', loading: 'Loading…', opening: 'Loading the app…',
@@ -519,8 +510,6 @@
             !p.get('invite') && !p.get('support') && !p.get('supervise');
           shown = true;
           paint();
-          var first = Date.parse(pref('guide_video_first') || '');
-          $('fRun').toggleAttribute('hidden', !(isNaN(first) || Date.now() - first < 3 * 864e5));
           if (window.majalisAdmin) $('splash').querySelector('h1').textContent = document.title;
           view(light ? 'find' : 'splash');
           root.hidden = false;
